@@ -1,0 +1,6 @@
+entity_type,entity_id,metric,value,unit,currency,period_start,period_end,marketplace,confidence,source_name,null_reason
+competitor_store,peer-a,units_sold,500,count,,2026-03-01,2026-03-31,US,estimated,third_party_estimate_synthetic,
+competitor_store,peer-a,subtotal_sales,9000.00,currency,USD,2026-03-01,2026-03-31,US,estimated,third_party_estimate_synthetic,
+competitor_store,peer-a,orders_count,,count,,2026-03-01,2026-03-31,US,estimated,third_party_estimate_synthetic,not published by the source
+listing,B0PEER0001,sessions,4000,count,,2026-03-01,2026-03-31,US,estimated,third_party_estimate_synthetic,
+listing,B0PEER0001,buy_box_percentage,80.0,percent,,2026-03-01,2026-03-31,US,estimated,third_party_estimate_synthetic,

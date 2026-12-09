@@ -1,0 +1,153 @@
+"""End-to-end comparison: read inputs, derive metrics, compare, validate, and render a report.
+
+Every input is optional except the scope (store, peer, marketplace, currency, period).
+Problems never stop the run silently: they appear in the report's data-quality section,
+and the result is marked not ok when any error was found.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from know_your_rival.adapters.amazon_child_items import read_child_items
+from know_your_rival.adapters.matches_csv import read_matches
+from know_your_rival.adapters.observations_csv import read_observations
+from know_your_rival.adapters.shopify_orders import read_orders, summarize_orders
+from know_your_rival.comparison import ComparisonRow, compare
+from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings
+from know_your_rival.metrics import derive_store_metrics
+from know_your_rival.model import EntityType, Issue, Observation
+from know_your_rival.report import render_report
+from know_your_rival.validation import validate
+
+
+@dataclass(frozen=True, slots=True)
+class ComparisonConfig:
+    store_id: str
+    peer_label: str
+    marketplace: str
+    currency: str
+    period_start: date
+    period_end: date
+    shopify_orders: Path | None = None
+    amazon_child_items: Path | None = None
+    peer_observations: Path | None = None
+    matches: Path | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ComparisonResult:
+    report: str
+    issues: tuple[Issue, ...]
+    store_rows: tuple[ComparisonRow, ...]
+    ok: bool
+    sources: list[str] = field(default_factory=list)
+
+
+def run_comparison(config: ComparisonConfig) -> ComparisonResult:
+    issues: list[Issue] = []
+    sources: list[str] = []
+    own_store: list[Observation] = []
+    own_listings: list[Observation] = []
+    peer_store: list[Observation] = []
+    peer_listings: list[Observation] = []
+    all_observations: list[Observation] = []
+
+    if config.shopify_orders is not None:
+        orders = read_orders(config.shopify_orders)
+        issues += list(orders.issues)
+        summary = summarize_orders(
+            orders,
+            entity_id=config.store_id,
+            marketplace=config.marketplace,
+            period_start=config.period_start,
+            period_end=config.period_end,
+            source_file=config.shopify_orders.name,
+        )
+        issues += list(summary.issues)
+        own_store += list(summary.observations)
+        own_store += derive_store_metrics(summary.observations)
+        sources.append(f"Shopify orders: {config.shopify_orders.name}")
+
+    if config.amazon_child_items is not None:
+        child = read_child_items(
+            config.amazon_child_items,
+            marketplace=config.marketplace,
+            currency=config.currency,
+            period_start=config.period_start,
+            period_end=config.period_end,
+        )
+        issues += list(child.issues)
+        own_listings += list(child.observations)
+        sources.append(f"Amazon child-item report: {config.amazon_child_items.name} (headers unverified)")
+
+    if config.peer_observations is not None:
+        peer = read_observations(config.peer_observations)
+        issues += list(peer.issues)
+        peer_store_rows = [o for o in peer.observations if o.entity_type is EntityType.COMPETITOR_STORE]
+        peer_listing_rows = [o for o in peer.observations if o.entity_type is EntityType.LISTING]
+        misplaced = [o for o in peer.observations if o.entity_type is EntityType.OWN_STORE]
+        for obs in misplaced:
+            issues.append(
+                Issue(
+                    "error",
+                    "own_store_in_peer_file",
+                    "own-store rows belong in the Shopify orders input, not the peer file; row ignored",
+                    obs.source.source_file,
+                    obs.source.source_rows[0],
+                )
+            )
+        peer_ids = {o.entity_id for o in peer_store_rows}
+        if len(peer_ids) > 1:
+            issues.append(
+                Issue(
+                    "error",
+                    "multiple_peer_stores",
+                    f"the peer file describes {len(peer_ids)} competitor stores; split it into one file per peer. "
+                    "Store-level rows are not compared.",
+                    config.peer_observations.name,
+                )
+            )
+        else:
+            peer_store = peer_store_rows
+        peer_listings = peer_listing_rows
+        sources.append(f"Peer figures: {config.peer_observations.name}")
+
+    matches: tuple[ProductMatch, ...] = ()
+    if config.matches is not None:
+        read = read_matches(config.matches)
+        issues += list(read.issues)
+        matches = read.matches
+        sources.append(f"Product matches: {config.matches.name}")
+
+    all_observations = own_store + own_listings + peer_store + peer_listings
+    store_rows = compare(own_store, peer_store)
+    listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
+
+    report_check = validate(all_observations, issues)
+    scope = [
+        f"Own store: {config.store_id}. Peer: {config.peer_label}.",
+        f"Period: {config.period_start} to {config.period_end}. Marketplace: {config.marketplace}. "
+        f"Currency: {config.currency}.",
+        *(f"Source: {line}" for line in sources),
+        "Peer confidence labels come from the peer file as supplied.",
+    ]
+    report = render_report(
+        title=f"Know Your Rival: {config.store_id} vs {config.peer_label}",
+        own_label=config.store_id,
+        peer_label=config.peer_label,
+        scope=scope,
+        store_rows=store_rows,
+        listing_results=listing_results,
+        candidate_matches=[m for m in matches if m.status is MatchStatus.CANDIDATE],
+        issues=report_check.issues,
+    )
+    return ComparisonResult(
+        report=report,
+        issues=report_check.issues,
+        store_rows=tuple(store_rows),
+        ok=report_check.ok,
+        sources=sources,
+    )

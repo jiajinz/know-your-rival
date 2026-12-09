@@ -1,0 +1,3 @@
+own_listing_id,peer_listing_id,status,method,note
+B0DEMO0001,B0PEER0001,confirmed,same ASIN in both reports (synthetic),
+B0DEMO0002,B0PEER0002,candidate,same title (synthetic),needs confirmation

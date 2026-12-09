@@ -9,10 +9,19 @@ store's back office and does not collect or send data anywhere.
 
 ## Status
 
-**Milestones 1 and 2 are implemented and tested on synthetic data:** the data model, two import
-adapters, metrics, comparison rules, and a Markdown report. There is no CLI yet (planned for M3).
+**Milestones 1 to 3 are implemented and tested on synthetic data:** the data model, import adapters,
+metrics, comparison rules, a Markdown report, the `kyr compare` command, and a Claude skill.
 Header names for the Amazon report are unverified.
 See [docs/DESIGN.md](docs/DESIGN.md) for the design map, scope, and open questions.
+
+## Quick start
+
+```bash
+pip install git+https://github.com/jiajinz/know-your-rival.git
+kyr compare --help
+```
+
+See [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the step-by-step guide.
 
 ## Development
 

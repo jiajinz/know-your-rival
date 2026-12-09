@@ -15,6 +15,9 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.scripts]
+kyr = "know_your_rival.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

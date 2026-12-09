@@ -162,7 +162,7 @@ Technology (proposed):
 - M0 (done): design and repository skeleton.
 - M1 (done, not committed): canonical model, strict parsing, validation, one Shopify adapter, one Amazon adapter (header mapping, unverified defaults), synthetic fixtures, 43 tests.
 - M2 (done, not committed): metrics catalog with direction, derived average order value and refund rate, comparison engine with blocking rules, confirmed-only listing matches, Markdown report. 57 tests in total.
-- M3: Claude skill packaging, CLI polish, documentation for non-developers.
+- M3 (done, not committed): `kyr compare` command, canonical peer observations CSV, product match CSV, Claude skill in `skills/know-your-rival/`, and `docs/USER_GUIDE.md`. 71 tests in total.
 - M4: optional dashboard, optional API adapters.
 
 Each milestone ends with a review of the work against this design.
