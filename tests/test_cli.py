@@ -18,13 +18,20 @@ CHILD = FIX / "amazon_child_items_synthetic.csv"
 def base_args(out: Path) -> list[str]:
     return [
         "compare",
-        "--store-id", "our-store",
-        "--peer-label", "Peer A",
-        "--marketplace", "US",
-        "--currency", "USD",
-        "--start", "2026-03-01",
-        "--end", "2026-03-31",
-        "--out", str(out),
+        "--store-id",
+        "our-store",
+        "--peer-label",
+        "Peer A",
+        "--marketplace",
+        "US",
+        "--currency",
+        "USD",
+        "--start",
+        "2026-03-01",
+        "--end",
+        "2026-03-31",
+        "--out",
+        str(out),
     ]
 
 
@@ -33,10 +40,14 @@ def test_full_run_writes_report_and_exits_zero(tmp_path, capsys):
     code = main(
         base_args(out)
         + [
-            "--shopify-orders", str(ORDERS),
-            "--amazon-child-items", str(CHILD),
-            "--peer-observations", str(PEER),
-            "--matches", str(MATCHES),
+            "--shopify-orders",
+            str(ORDERS),
+            "--amazon-child-items",
+            str(CHILD),
+            "--peer-observations",
+            str(PEER),
+            "--matches",
+            str(MATCHES),
         ]
     )
     text = out.read_text(encoding="utf-8")

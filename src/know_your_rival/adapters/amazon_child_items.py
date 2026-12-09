@@ -1,15 +1,19 @@
 """Adapter for the Amazon "Detail Page Sales and Traffic By Child Item" CSV.
 
-Header names are NOT verified against a real Amazon download. The defaults below come
-from third-party guides (see docs/DESIGN.md section 13). Callers can pass their own
-header mapping, so the logic never depends on a hardcoded header string.
+Header names are NOT verified against an official Amazon download. Third-party sources
+disagree on exact spelling, and recent reports may add suffixes such as " - Total".
+Each logical field therefore accepts several candidate headers, in order of preference.
+The first candidate present in the file is used, and the choice is reported as a note.
+If none is present, the error lists the headers the file actually has.
+
+See docs/DESIGN.md section 13 for the evidence behind each candidate.
 """
 
 from __future__ import annotations
 
 import csv
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -30,16 +34,17 @@ from know_your_rival.parsing import CURRENCY_SYMBOLS, ParseError, parse_count, p
 SOURCE_NAME = "amazon_detail_page_sales_traffic_child_item"
 _CURRENCY_PATTERN = re.compile(r"^[A-Z]{3}$")
 
-# UNVERIFIED defaults: logical key -> CSV header text.
-DEFAULT_CHILD_ITEM_HEADERS: Mapping[str, str] = MappingProxyType(
+# UNVERIFIED candidate headers per logical key, in order of preference.
+# B2B columns are deliberately not listed: the store-level comparison uses non-B2B figures.
+DEFAULT_CHILD_ITEM_HEADERS: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
-        "child_asin": "(Child) ASIN",
-        "sessions": "Sessions",
-        "page_views": "Page Views",
-        "units_ordered": "Units Ordered",
-        "buy_box_pct": "Featured Offer (Buy Box) Percentage",
-        "unit_session_pct": "Unit Session Percentage",
-        "ordered_product_sales": "Ordered Product Sales",
+        "child_asin": ("(Child) ASIN", "Child Asin"),
+        "sessions": ("Sessions - Total", "Sessions"),
+        "page_views": ("Page Views - Total", "Page Views"),
+        "units_ordered": ("Units Ordered",),
+        "buy_box_pct": ("Featured Offer (Buy Box) Percentage", "Buy Box Percentage"),
+        "unit_session_pct": ("Unit Session Percentage",),
+        "ordered_product_sales": ("Ordered Product Sales",),
     }
 )
 
@@ -60,6 +65,30 @@ def _text(value: str | None) -> str:
     return (value or "").strip()
 
 
+def resolve_headers(
+    fields: Sequence[str],
+    candidates: Mapping[str, Sequence[str]],
+    file_name: str,
+) -> dict[str, str]:
+    """Pick, for each logical key, the first candidate header present in the file.
+
+    Raises SchemaError listing every key that has no candidate, and the file's actual headers.
+    """
+    resolved: dict[str, str] = {}
+    unresolved: list[str] = []
+    for key, options in candidates.items():
+        match = next((option for option in options if option in fields), None)
+        if match is None:
+            unresolved.append(f"{key} (expected one of {list(options)})")
+        else:
+            resolved[key] = match
+    if unresolved:
+        raise SchemaError(
+            f"{file_name}: required columns not found: {'; '.join(unresolved)}. The file's headers are: {list(fields)}"
+        )
+    return resolved
+
+
 def read_child_items(
     path: str | Path,
     *,
@@ -67,21 +96,21 @@ def read_child_items(
     currency: str,
     period_start: date,
     period_end: date,
-    headers: Mapping[str, str] | None = None,
+    headers: Mapping[str, Sequence[str]] | None = None,
 ) -> AdapterResult:
     """Read a child-item sales and traffic report into listing observations.
 
     `currency` is required because the report does not state it. Blank cells become unknown
-    values with a reason. Cells that cannot be read are kept as unknown and reported as errors.
+    values with a reason. Cells that cannot be read are kept as unknown and reported as warnings.
     """
     if not _CURRENCY_PATTERN.match(currency):
         raise ValueError("currency must be an ISO 4217 code such as USD")
 
-    mapping = dict(DEFAULT_CHILD_ITEM_HEADERS if headers is None else headers)
+    candidates = dict(DEFAULT_CHILD_ITEM_HEADERS if headers is None else headers)
     required_keys = ("child_asin", *METRICS)
-    missing_keys = [key for key in required_keys if key not in mapping]
+    missing_keys = [key for key in required_keys if not candidates.get(key)]
     if missing_keys:
-        raise SchemaError(f"header mapping lacks keys {missing_keys}")
+        raise SchemaError(f"header candidates missing for keys {missing_keys}")
 
     path = Path(path)
     file_name = path.name
@@ -90,14 +119,22 @@ def read_child_items(
 
     with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
-        fields = reader.fieldnames or []
-        missing_headers = [mapping[key] for key in required_keys if mapping[key] not in fields]
-        if missing_headers:
-            raise SchemaError(f"{file_name}: missing required columns {missing_headers}")
+        fields = list(reader.fieldnames or [])
+        resolved = resolve_headers(fields, {key: candidates[key] for key in required_keys}, file_name)
+        for key, header in resolved.items():
+            if header != candidates[key][0]:
+                issues.append(
+                    Issue(
+                        "info",
+                        "header_alias_used",
+                        f"{key} read from column {header!r} (preferred name {candidates[key][0]!r} not present)",
+                        file_name,
+                    )
+                )
 
         for row in reader:
             line = reader.line_num
-            asin = _text(row.get(mapping["child_asin"]))
+            asin = _text(row.get(resolved["child_asin"]))
             if not asin:
                 issues.append(
                     Issue("error", "missing_asin", "row has no child ASIN; the row is skipped", file_name, line)
@@ -106,7 +143,7 @@ def read_child_items(
 
             source = SourceRef(SOURCE_NAME, file_name, (line,))
             for key, (metric, unit) in METRICS.items():
-                raw = row.get(mapping[key])
+                raw = row.get(resolved[key])
                 value: Decimal | None = None
                 reason: str | None = None
                 try:

@@ -133,6 +133,7 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         f"Currency: {config.currency}.",
         *(f"Source: {line}" for line in sources),
         "Peer confidence labels come from the peer file as supplied.",
+        *(f"Column note: {issue.message}" for issue in issues if issue.code == "header_alias_used"),
     ]
     report = render_report(
         title=f"Know Your Rival: {config.store_id} vs {config.peer_label}",

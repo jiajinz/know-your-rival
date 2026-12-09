@@ -90,8 +90,6 @@ def read_observations(path: str | Path) -> AdapterResult:
             try:
                 observations.append(_row_to_observation(row, file_name, line))
             except (ValueError, ParseError) as exc:
-                issues.append(
-                    Issue("error", "invalid_observation_row", f"row skipped: {exc}", file_name, line)
-                )
+                issues.append(Issue("error", "invalid_observation_row", f"row skipped: {exc}", file_name, line))
 
     return AdapterResult(observations=tuple(observations), issues=tuple(issues))

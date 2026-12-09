@@ -1,0 +1,4 @@
+(Parent) ASIN,(Child) ASIN,Title,Sessions - Total,Session Percentage - Total,Page Views - Total,Featured Offer (Buy Box) Percentage,Units Ordered,Unit Session Percentage,Ordered Product Sales,Total Order Items
+P0001,B0DEMO0001,Demo Widget Blue,"1,200",40.00%,1500,95.00%,60,5.00%,"$1,200.00",58
+P0001,B0DEMO0002,Demo Widget Red,800,26.67%,900,0.00%,8,1.00%,$160.00,8
+P0001,B0DEMO0003,Demo Widget Green,,,,N/A,,,,

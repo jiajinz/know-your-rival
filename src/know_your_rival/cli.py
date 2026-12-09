@@ -62,8 +62,10 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --end must not be before --start", file=sys.stderr)
         return 2
     if not any((args.shopify_orders, args.amazon_child_items, args.peer_observations)):
-        print("error: give at least one input file (--shopify-orders, --amazon-child-items, or --peer-observations)",
-              file=sys.stderr)
+        print(
+            "error: give at least one input file (--shopify-orders, --amazon-child-items, or --peer-observations)",
+            file=sys.stderr,
+        )
         return 2
 
     config = ComparisonConfig(

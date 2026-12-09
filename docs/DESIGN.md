@@ -188,7 +188,7 @@ Anything else needs a real file download before the adapter is built.
 | Shopify export delivery | Verified: up to 50 orders download, larger exports are emailed | Adapter must accept files delivered by email |
 | Shopify analytics metric names | Verified (Shopify analytics fields page, top-30 table) | Store-level conversion and sales metrics available |
 | Shopify product-level conversion | Not verified. Secondary sources say it is not a native report; ShopifyQL products dataset may include view-to-purchase fields on higher plans | v1 reports conversion at store level only |
-| Amazon by-child-item columns | Partly. Third-party guides only, and they conflict | Header-mapping config; confirm with a real download |
+| Amazon by-child-item columns | Not confirmed against an Amazon download. Third-party evidence agrees on a " - Total" naming style (SellerSpace label list; dxrn/sr2db README file-format list, which also gives the full ordered header list including B2B columns). Spelling differs between sources (for example "Sessions Percentage - Total" vs "Session Percentage - Total"). No official Amazon CSV sample was found | Adapter accepts several candidate headers per field, prefers " - Total", and reports which header was used. Confirm with one real download |
 | Amazon advertising columns | Not verified | Confirm with a real download before M1 |
 | Meta Ad Library CSV | Conflicting. The official tools page (updated Aug 2023) describes no CSV export for commercial ads; a 2024 article mentions an export with a daily limit | Do not rely on CSV; treat as optional |
 | Google Ads Transparency export | No official export found; third-party scrapers only | Not in v1 inputs |
@@ -197,4 +197,4 @@ Sources: [Shopify: exporting orders](https://help.shopify.com/en/manual/orders/e
 [Shopify: analytics fields](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/analytics-fields),
 [Meta: Ad Library tools](https://transparency.meta.com/en-us/researchtools/ad-library-tools),
 [ShopifyQL products dataset](https://shopify.dev/api/shopifyql/datasets/products-dataset).
-Amazon information came from third-party guides only; no official Amazon header list was found.
+Amazon information came from third-party guides and one open-source parser README; no official Amazon header list was found. The Amazon developer documentation URLs returned redirects to a host that is not amazon.com, so they were not read.
