@@ -251,7 +251,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   evidence and finding rules, report sections per dimension, user-evidence intake format (screenshots, pasted text, review exports).
   *Exit:* tests for hashes, read-only artifacts, and finding rules; sample report with dimension sections; no new external sources.
 
-- **M5: Products and specifications (D2).** Catalog CSV adapter for own and peer products (variants, specs, claims),
+- **M5 (done, not committed): Products and specifications (D2).** Implemented: long-format catalog CSV reader with strict validation and confidence labels (actual or observed only), attribute-based candidate suggestions (never confirmed, at least two common attributes, score 0.6 or more), specification comparison for confirmed pairs, claim questions, and a D2 report section wired into `kyr compare --catalog`. 117 tests in total.
+  Original scope: Catalog CSV adapter for own and peer products (variants, specs, claims),
   attribute-based candidate matching (never auto-confirmed), spec comparison table.
   *Exit:* synthetic catalog fixtures; matching tests; spec table in the report.
 

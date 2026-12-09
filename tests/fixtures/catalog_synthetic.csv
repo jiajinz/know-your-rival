@@ -1,0 +1,30 @@
+owner,product_id,title,attribute,value,value_type,confidence,source_name,captured_at
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,category,drinkware,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,material,stainless steel,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,capacity_ml,500,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,weight_g,320,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,colour,blue,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,warranty_months,12,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,claim_leakproof,yes,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0001,Demo Widget Blue 500 ml bottle,claim_dishwasher_safe,yes,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,category,drinkware,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,material,plastic,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,capacity_ml,350,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,weight_g,210,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,colour,red,text,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,warranty_months,6,number,actual,own_catalog_synthetic,2026-03-01
+own,B0DEMO0002,Demo Widget Red 350 ml cup,claim_dishwasher_safe,yes,text,actual,own_catalog_synthetic,2026-03-01
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,category,drinkware,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,material,Stainless Steel,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,capacity_ml,500,number,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,weight_g,290,number,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,colour,blue,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,warranty_months,24,number,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,claim_lifetime_warranty,yes,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0001,Stainless steel bottle 500ml - Blue,claim_leakproof,yes,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,category,drinkware,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,material,plastic,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,capacity_ml,350,number,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,weight_g,190,number,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,colour,red,text,observed,peer_page_capture_synthetic,2026-03-02
+peer-a,B0PEER0002,Plastic cup 350ml - Red,claim_dishwasher_safe,yes,text,observed,peer_page_capture_synthetic,2026-03-02

@@ -16,9 +16,11 @@ from know_your_rival.adapters.matches_csv import read_matches
 from know_your_rival.adapters.observations_csv import read_observations
 from know_your_rival.adapters.shopify_orders import read_orders, summarize_orders
 from know_your_rival.comparison import ComparisonRow, compare
-from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings
+from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings, confirmed
 from know_your_rival.metrics import derive_store_metrics
 from know_your_rival.model import EntityType, Issue, Observation
+from know_your_rival.products import OWN, Product, read_catalog, suggest_matches
+from know_your_rival.products_report import render_specs
 from know_your_rival.report import render_report
 from know_your_rival.validation import validate
 
@@ -35,6 +37,7 @@ class ComparisonConfig:
     amazon_child_items: Path | None = None
     peer_observations: Path | None = None
     matches: Path | None = None
+    catalog: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +125,42 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         matches = read.matches
         sources.append(f"Product matches: {config.matches.name}")
 
+    spec_section = ""
+    if config.catalog is not None:
+        catalog = read_catalog(config.catalog)
+        issues += list(catalog.issues)
+        sources.append(f"Product catalog: {config.catalog.name}")
+        own_products: list[Product] = [p for p in catalog.products if p.owner == OWN]
+        peer_products: list[Product] = [p for p in catalog.products if p.owner != OWN]
+        spec_pairs: list[tuple[Product, Product]] = []
+        confirmed_pairs = {(m.own_listing_id, m.peer_listing_id) for m in confirmed(matches)}
+        for match in confirmed(matches):
+            own_hits = [p for p in own_products if p.product_id == match.own_listing_id]
+            peer_hits = [p for p in peer_products if p.product_id == match.peer_listing_id]
+            if len(peer_hits) > 1:
+                issues.append(
+                    Issue(
+                        "error",
+                        "ambiguous_product",
+                        f"product {match.peer_listing_id} appears under more than one competitor; pair skipped",
+                        config.catalog.name,
+                    )
+                )
+                continue
+            if own_hits and peer_hits:
+                spec_pairs.append((own_hits[0], peer_hits[0]))
+        spec_section = render_specs(
+            own_label=config.store_id,
+            pairs=spec_pairs,
+            suggestions=[
+                s
+                for s in suggest_matches(own_products, peer_products)
+                if (s.own.product_id, s.peer.product_id) not in confirmed_pairs
+            ],
+            own_products=own_products,
+            peer_products=peer_products,
+        )
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -145,6 +184,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         candidate_matches=[m for m in matches if m.status is MatchStatus.CANDIDATE],
         issues=report_check.issues,
     )
+    if spec_section:
+        report = report + "\n" + spec_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,
