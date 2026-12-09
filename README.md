@@ -1,0 +1,35 @@
+# Know Your Rival (知己知彼)
+
+An open, local-first toolkit that helps e-commerce companies compare their own
+Shopify and Amazon performance against competitors: sales, pricing, visibility,
+reviews, and advertising.
+
+Users bring their own data exports. The toolkit does not require access to any
+store's back office and does not collect or send data anywhere.
+
+## Status
+
+**Milestone 1 (data model and two import adapters) is implemented and tested on synthetic data.**
+No CLI, comparison engine, or report yet. Header names for the Amazon report are unverified.
+See [docs/DESIGN.md](docs/DESIGN.md) for the design map, scope, and open questions.
+
+## Development
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest
+```
+
+## Planned surfaces
+
+- A Python package with a CLI (`kyr`) for importing, validating, comparing, and reporting.
+- A Claude skill that runs the analysis conversationally on top of those outputs.
+- Optional, later: a read-only local dashboard.
+
+## Principles
+
+- Every number carries its source and a confidence label: `actual`, `estimated`, or `inferred`.
+- Shared product names are candidate matches until confirmed.
+- Comparisons require the same period, marketplace, currency, and category.
+- Competitor sales figures are third-party estimates and are always labeled as such.

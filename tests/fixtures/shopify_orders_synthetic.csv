@@ -1,0 +1,5 @@
+Name,Phone,Email,Financial Status,Paid at,Fulfillment Status,Fulfilled at,Currency,Subtotal,Shipping,Taxes,Total,Discount Amount,Refunded Amount,Created at,Canceled at,Lineitem quantity,Lineitem name,Lineitem price,Lineitem SKU,Id
+#1001,,,paid,2026-03-02 10:05:00 +0000,fulfilled,2026-03-03 09:00:00 +0000,USD,60.00,0.00,0.00,60.00,0.00,0.00,2026-03-02 10:00:00 +0000,,2,Demo Widget Blue,20.00,DW-BLU-01,5001
+,,,,,,,,,,,,,,,,1,Demo Widget Red,20.00,DW-RED-01,
+#1002,,,partially_refunded,2026-03-03 11:00:00 +0000,fulfilled,2026-03-04 08:00:00 +0000,USD,45.00,0.00,0.00,45.00,0.00,15.00,2026-03-03 11:00:00 +0000,,3,Demo Widget Blue,15.00,DW-BLU-01,5002
+#1003,,,voided,,unfulfilled,,USD,30.00,0.00,0.00,30.00,0.00,0.00,2026-03-05 12:00:00 +0000,2026-03-05 12:30:00 +0000,1,Demo Widget Red,30.00,DW-RED-01,5003

@@ -1,0 +1,23 @@
+# Python
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data: never commit real exports or databases
+data/raw/
+data/local/
+*.sqlite
+*.sqlite3
+*.db
+
+# Secrets and local settings
+.env
+.env.*
+*.local.json
+
+# OS
+.DS_Store
