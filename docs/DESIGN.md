@@ -266,7 +266,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   evidence links, rating distribution comparison, theme prevalence with sample-size labels.
   *Exit:* codebook versioned; theme outputs trace to review IDs; pseudonymization tests.
 
-- **M8: Website and workflow audits (D5).** Workflow trace schema, task definitions, `kyr-web-audit` skill that runs
+- **M8 (done, not committed; live runs pending): Website and workflow audits (D5).** Implemented: run log that enforces Gate A in code (non-own runs need checked rights and an approval reference), step trace with an action vocabulary, refusal of the whole run on any irreversible or personal-data action, step-order checks, same-task comparison with the two-runs-on-different-days rule, D5 report section with evidence IDs, and the `kyr-web-audit` skill. 175 tests in total. No live audit has been run: the own-site domain has not been provided, and no competitor domain may be audited until P-003 and P-005 are approved.
+  Original scope: Workflow trace schema, task definitions, `kyr-web-audit` skill that runs
   audits under section 6.3 on the user's own site and on allowlisted pages, screenshot evidence, comparison of the same task.
   *Exit:* guardrail tests; a manual dry run on the user's own staging or public pages with the run log reviewed.
   *Gate A:* maintainer approval of P-003 and P-005 before any peer domain is audited.

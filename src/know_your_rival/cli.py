@@ -109,6 +109,13 @@ def build_parser() -> argparse.ArgumentParser:
     compare_cmd.add_argument("--reviews", type=Path, help="Reviews CSV (own and peers); reviewer names are not read.")
     compare_cmd.add_argument("--codebook", type=Path, help="Versioned theme codebook CSV; requires --reviews.")
     compare_cmd.add_argument("--codings", type=Path, help="Theme codings CSV; requires --reviews and --codebook.")
+    compare_cmd.add_argument("--workflow-tasks", type=Path, help="Task list CSV (task_id, description).")
+    compare_cmd.add_argument(
+        "--run-log", type=Path, help="Workflow run log CSV; needs --workflow-steps and --workflow-tasks."
+    )
+    compare_cmd.add_argument(
+        "--workflow-steps", type=Path, help="Workflow step trace CSV; needs --run-log and --workflow-tasks."
+    )
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
 
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
@@ -171,6 +178,11 @@ def _run_compare(args: argparse.Namespace) -> int:
     if args.end < args.start:
         print("error: --end must not be before --start", file=sys.stderr)
         return 2
+    if (args.run_log is None) != (args.workflow_steps is None) or (
+        args.run_log is not None and args.workflow_tasks is None
+    ):
+        print("error: workflow audits need --run-log, --workflow-steps, and --workflow-tasks together", file=sys.stderr)
+        return 2
     if args.codebook is not None and args.reviews is None:
         print("error: --codebook requires --reviews", file=sys.stderr)
         return 2
@@ -181,7 +193,15 @@ def _run_compare(args: argparse.Namespace) -> int:
         print("error: --promos requires --prices", file=sys.stderr)
         return 2
     if not any(
-        (args.shopify_orders, args.amazon_child_items, args.peer_observations, args.catalog, args.prices, args.reviews)
+        (
+            args.shopify_orders,
+            args.amazon_child_items,
+            args.peer_observations,
+            args.catalog,
+            args.prices,
+            args.reviews,
+            args.run_log,
+        )
     ):
         print(
             "error: give at least one input file "
@@ -207,6 +227,9 @@ def _run_compare(args: argparse.Namespace) -> int:
         reviews=args.reviews,
         codebook=args.codebook,
         codings=args.codings,
+        workflow_tasks=args.workflow_tasks,
+        run_log=args.run_log,
+        workflow_steps=args.workflow_steps,
     )
     try:
         result = run_comparison(config)

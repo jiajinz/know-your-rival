@@ -1,0 +1,5 @@
+run_id,owner,domain,task_id,observed_on,rights_check,approval_ref,stop_reason
+RUN-OWN-1,own,own-test.example,find_and_add_to_cart,2026-03-02,user_asserted,own site,stopped at checkout page
+RUN-OWN-2,own,own-test.example,find_and_add_to_cart,2026-03-09,user_asserted,own site,stopped at checkout page
+RUN-PEER-1,peer-a,peer-a.example,find_and_add_to_cart,2026-03-03,checked_ok,SYNTHETIC FIXTURE: no live audit,stopped at checkout page
+RUN-PEER-2,peer-a,peer-a.example,find_and_add_to_cart,2026-03-10,checked_ok,SYNTHETIC FIXTURE: no live audit,stopped at checkout page

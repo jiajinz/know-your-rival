@@ -37,6 +37,8 @@ from know_your_rival.voc import (
     read_reviews,
 )
 from know_your_rival.voc_report import render_voc
+from know_your_rival.workflow import compare_tasks, read_runs, read_steps, read_tasks, summarize_runs
+from know_your_rival.workflow_report import render_workflows
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +59,9 @@ class ComparisonConfig:
     reviews: Path | None = None
     codebook: Path | None = None
     codings: Path | None = None
+    workflow_tasks: Path | None = None
+    run_log: Path | None = None
+    workflow_steps: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,6 +232,24 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
             codebook=codebook_obj,
         )
 
+    workflow_section = ""
+    if config.run_log is not None and config.workflow_steps is not None and config.workflow_tasks is not None:
+        task_map, task_issues = read_tasks(config.workflow_tasks)
+        issues += list(task_issues)
+        run_map, run_issues = read_runs(config.run_log)
+        issues += list(run_issues)
+        step_rows, step_issues = read_steps(config.workflow_steps, run_map, task_map)
+        issues += list(step_issues)
+        run_summaries = summarize_runs(run_map, step_rows, issues)
+        workflow_section = render_workflows(
+            own_label=config.store_id,
+            tasks=task_map,
+            summaries=run_summaries,
+            comparisons=compare_tasks(run_summaries),
+            steps=step_rows,
+        )
+        sources.append(f"Workflow runs: {config.run_log.name}; steps: {config.workflow_steps.name}")
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -256,6 +279,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         report = report + "\n" + pricing_section
     if voc_section:
         report = report + "\n" + voc_section
+    if workflow_section:
+        report = report + "\n" + workflow_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,

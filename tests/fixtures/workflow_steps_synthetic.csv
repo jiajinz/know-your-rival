@@ -1,0 +1,23 @@
+run_id,owner,step_no,page,action,clicks,inputs_requested,account_required,friction,evidence_id,outcome
+RUN-OWN-1,own,1,home,navigate,1,0,no,,,completed
+RUN-OWN-1,own,2,search results,search,1,1,no,,,completed
+RUN-OWN-1,own,3,product page,open_product,1,0,no,,,completed
+RUN-OWN-1,own,4,product page,select_option,2,0,no,add-to-cart button stays hidden until both options are set,EV-000001,completed
+RUN-OWN-1,own,5,product page,add_to_cart,1,0,no,,,completed
+RUN-OWN-1,own,6,checkout,view_checkout,1,0,yes,checkout asks for an account before showing shipping options,EV-000002,stopped_before_irreversible
+RUN-OWN-2,own,1,home,navigate,1,0,no,,,completed
+RUN-OWN-2,own,2,search results,search,1,1,no,,,completed
+RUN-OWN-2,own,3,product page,open_product,1,0,no,,,completed
+RUN-OWN-2,own,4,product page,select_option,2,0,no,add-to-cart button stays hidden until both options are set,EV-000001,completed
+RUN-OWN-2,own,5,product page,add_to_cart,1,0,no,,,completed
+RUN-OWN-2,own,6,checkout,view_checkout,1,0,yes,checkout asks for an account before showing shipping options,EV-000002,stopped_before_irreversible
+RUN-PEER-1,peer-a,1,home,navigate,1,0,no,,,completed
+RUN-PEER-1,peer-a,2,search results,search,1,1,no,,,completed
+RUN-PEER-1,peer-a,3,product page,open_product,1,0,no,,,completed
+RUN-PEER-1,peer-a,4,product page,add_to_cart,1,0,no,,,completed
+RUN-PEER-1,peer-a,5,checkout,view_checkout,1,0,no,,,stopped_before_irreversible
+RUN-PEER-2,peer-a,1,home,navigate,1,0,no,,,completed
+RUN-PEER-2,peer-a,2,search results,search,1,1,no,,,completed
+RUN-PEER-2,peer-a,3,product page,open_product,1,0,no,,,completed
+RUN-PEER-2,peer-a,4,product page,add_to_cart,1,0,no,,,completed
+RUN-PEER-2,peer-a,5,checkout,view_checkout,1,0,no,,,stopped_before_irreversible
