@@ -34,3 +34,7 @@ python3.13 -m venv .venv
 - Shared product names are candidate matches until confirmed.
 - Comparisons require the same period, marketplace, currency, and category.
 - Competitor sales figures are third-party estimates and are always labeled as such.
+
+## License
+
+Released under the [MIT License](LICENSE).

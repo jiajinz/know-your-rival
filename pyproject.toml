@@ -7,6 +7,8 @@ name = "know-your-rival"
 version = "0.1.0"
 description = "Local-first comparison of an e-commerce store against its competitors on Shopify and Amazon."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = []
 
