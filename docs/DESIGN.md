@@ -295,10 +295,10 @@ Each milestone ends with a review against this design, updated tests and fixture
 
 - **P-001 (Proposed):** Expand the scope to ten dimensions (section 3.1). Sales-only v0 remains the first slice.
 - **P-002 (Proposed):** Evidence-first architecture. Findings require evidence; questions do not.
-- **P-003 (Proposed):** Allow agent-assisted capture and audits, but only in skills under section 6.3. The Python core stays network-free (D-004 holds).
+- **P-003 (Approved by the user, 2026-12-09):** Allow agent-assisted capture and audits, but only in skills under section 6.3. The Python core stays network-free (D-004 holds). Approval does not by itself open any peer domain: gate B also needs a legal review reference (O-004) for each domain, and the config flag for each run.
   This revises D-005 for skills only. Scrapers inside the core remain excluded.
 - **P-004 (Proposed):** Add the `observed` confidence label (M4).
-- **P-005 (Proposed):** Allow audits of the user's own site and staging under the same guardrails.
+- **P-005 (Approved by the user, 2026-12-09):** Allow audits of the user's own site and staging under the same guardrails. Approval covers the user's own properties only. It does not open any competitor domain, which still needs gate A (P-003 and P-005 as recorded here) and gate B (P-003, a legal review reference, and the config flag).
 - **P-006 (Proposed):** Legal and terms review is a gate before any peer collection is enabled (Gate B).
 - **P-007 (Proposed):** Renumber milestones as in section 10. The former M4 (dashboard and API adapters) becomes M12.
 
