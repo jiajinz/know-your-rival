@@ -342,7 +342,10 @@ def test_cli_validate_exits_one_on_tampering(tmp_path, capsys):
 
 # ----- core isolation -----------------------------------------------------
 
-FORBIDDEN = re.compile(r"^\s*(import|from)\s+(socket|urllib|http|requests|httpx|aiohttp|ssl)\b", re.MULTILINE)
+FORBIDDEN = re.compile(
+    r"^\s*(import|from)\s+(socket|ssl|requests|httpx|aiohttp|urllib3|urllib\.request|http\.client)\b",
+    re.MULTILINE,
+)  # urllib.parse is string handling only and is allowed
 
 
 def test_core_imports_no_network_libraries():

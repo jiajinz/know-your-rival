@@ -15,6 +15,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 from know_your_rival import __version__
+from know_your_rival.collect_commands import add_parser as add_collect_parser
+from know_your_rival.collect_commands import run_collect
 from know_your_rival.evidence import (
     CaptureMethod,
     EvidenceError,
@@ -118,6 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
 
+    add_collect_parser(sub)
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
     evidence_sub = evidence.add_subparsers(dest="action", required=True)
 
@@ -329,6 +332,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "compare":
         return _run_compare(args)
+    if args.command == "collect":
+        return run_collect(args, args.home if args.home is not None else default_home())
 
     home = args.home if args.home is not None else default_home()
     try:

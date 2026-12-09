@@ -272,7 +272,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   *Exit:* guardrail tests; a manual dry run on the user's own staging or public pages with the run log reviewed.
   *Gate A:* maintainer approval of P-003 and P-005 before any peer domain is audited.
 
-- **M9: Agent-assisted capture (Mode 3).** `kyr-collector` skill with the allowlist, rights check, rate limits, and
+- **M9 (partly done, not committed; gate B still closed): Agent-assisted capture (Mode 3).** Implemented: gatekeeper in the core (allowlist, https only, path prefixes, Gate B checks for non-own domains, rights-check age, 5-second rate floor, 20-page ceiling, block persistence until the user clears it, captures linked to existing evidence), an append-only ledger of runs, checks, refusals, captures, and block clearances, the `kyr collect` commands, and the `kyr-collector` skill. The core still makes no network calls. 195 tests in total. No live capture has run. Enabling any non-own domain still requires P-003 approval, a legal review reference, and the config flag.
+  Original scope: `kyr-collector` skill with the allowlist, rights check, rate limits, and
   evidence write-back. *Gate B:* P-003 approved and legal review (O-004) complete before the skill is enabled for any peer domain.
   *Exit:* dry run on the user's own site; refusal tests for disallowed domains and blocked pages.
 
