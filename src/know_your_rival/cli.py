@@ -1,20 +1,31 @@
-"""Command-line interface: `kyr compare`.
+"""Command-line interface: `kyr compare`, `kyr evidence`, and `kyr finding`.
 
 Exit codes:
-  0  report written, no errors found
-  1  report written, but the data has errors (see the report's Data quality section)
-  2  the run could not start: bad arguments, missing file, or a file with the wrong columns
+  0  success; for `compare`, the report was written and has no data errors
+  1  `compare`: report written, but the data has errors; `evidence validate`: problems found
+  2  the run could not start or a rule was broken: bad arguments, missing file, wrong columns,
+     or an evidence or finding rule (for example a finding without evidence)
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from know_your_rival import __version__
-from know_your_rival.model import SchemaError
+from know_your_rival.evidence import (
+    CaptureMethod,
+    EvidenceError,
+    EvidenceKind,
+    EvidenceStore,
+    FindingType,
+    RightsStatus,
+    default_home,
+)
+from know_your_rival.evidence_report import render_findings
+from know_your_rival.model import Confidence, SchemaError
 from know_your_rival.pipeline import ComparisonConfig, run_comparison
 
 
@@ -25,18 +36,60 @@ def _iso_date(text: str) -> date:
         raise argparse.ArgumentTypeError(f"expected YYYY-MM-DD, got {text!r}") from exc
 
 
+def _iso_datetime(text: str) -> datetime:
+    try:
+        return datetime.fromisoformat(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(
+            f"expected an ISO datetime with offset, for example 2026-03-02T10:00:00+00:00, got {text!r}"
+        ) from exc
+
+
 def _currency(text: str) -> str:
     if len(text) != 3 or not text.isupper() or not text.isalpha():
         raise argparse.ArgumentTypeError(f"expected a three-letter ISO code such as USD, got {text!r}")
     return text
 
 
+def _number(text: str, prefix: str) -> int:
+    """Accept 'EV-000012', 'FND-000003', or a plain number."""
+    cleaned = text.strip().upper()
+    if cleaned.startswith(prefix + "-"):
+        cleaned = cleaned[len(prefix) + 1 :]
+    try:
+        return int(cleaned)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"expected {prefix}-000001 or a number, got {text!r}") from exc
+
+
+def _evidence_number(text: str) -> int:
+    return _number(text, "EV")
+
+
+def _finding_number(text: str) -> int:
+    return _number(text, "FND")
+
+
+def _dimensions(text: str) -> list[str]:
+    return [part.strip().upper() for part in text.split(",") if part.strip()]
+
+
+def _evidence_numbers(text: str) -> list[int]:
+    return [_evidence_number(part) for part in text.split(",") if part.strip()]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kyr",
-        description="Compare your store with a competitor, locally, from exported files.",
+        description="Compare your store with competitors locally, and keep the evidence behind every finding.",
     )
     parser.add_argument("--version", action="version", version=f"know-your-rival {__version__}")
+    parser.add_argument(
+        "--home",
+        type=Path,
+        default=None,
+        help="Evidence store folder. Defaults to $KYR_HOME or ~/.know-your-rival. Keep it outside the repository.",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     compare_cmd = sub.add_parser("compare", help="Build a Markdown comparison report from exported files.")
@@ -51,13 +104,64 @@ def build_parser() -> argparse.ArgumentParser:
     compare_cmd.add_argument("--peer-observations", type=Path, help="Canonical peer observations CSV.")
     compare_cmd.add_argument("--matches", type=Path, help="Product match CSV (candidate or confirmed).")
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
+
+    evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
+    evidence_sub = evidence.add_subparsers(dest="action", required=True)
+
+    add = evidence_sub.add_parser("add", help="Store a file or a text excerpt as evidence.")
+    add.add_argument("--kind", required=True, choices=[kind.value for kind in EvidenceKind])
+    add.add_argument("--subject", required=True, help="'own' or a peer identifier.")
+    add.add_argument("--site", required=True, help="Platform or domain, for example example-store.com.")
+    add.add_argument("--captured-at", required=True, type=_iso_datetime, help="ISO datetime with offset.")
+    add.add_argument(
+        "--capture-method",
+        default=CaptureMethod.USER_ENTRY.value,
+        choices=[method.value for method in CaptureMethod],
+    )
+    add.add_argument(
+        "--rights-status",
+        default=RightsStatus.UNKNOWN.value,
+        choices=[status.value for status in RightsStatus],
+        help="checked_ok only after terms and robots rules were reviewed.",
+    )
+    add.add_argument("--dimensions", required=True, help="Comma-separated, for example D2,D5.")
+    add.add_argument(
+        "--confidence",
+        default=Confidence.OBSERVED.value,
+        choices=[Confidence.ACTUAL.value, Confidence.OBSERVED.value, Confidence.ESTIMATED.value],
+        help="How the evidence itself was obtained. Inferred labels belong to findings.",
+    )
+    source = add.add_mutually_exclusive_group(required=True)
+    source.add_argument("--file", type=Path, help="File to copy into the evidence store.")
+    source.add_argument("--text", help="Text excerpt to store.")
+    add.add_argument("--url", help="Public URL, when there is one.")
+    add.add_argument("--pii", action="store_true", help="Mark that the item contains personal data.")
+    add.add_argument("--notes", default="", help="Free text from the capturer.")
+
+    evidence_sub.add_parser("list", help="List evidence items.")
+    evidence_sub.add_parser("validate", help="Check that artifacts are present, unchanged, and read-only.")
+
+    finding = sub.add_parser("finding", help="Record findings that cite evidence.")
+    finding_sub = finding.add_subparsers(dest="action", required=True)
+
+    f_add = finding_sub.add_parser("add", help="Add a finding. Non-questions must cite evidence.")
+    f_add.add_argument("--dimension", required=True, help="D1 to D10.")
+    f_add.add_argument("--type", required=True, choices=[kind.value for kind in FindingType])
+    f_add.add_argument("--statement", required=True, help="One sentence.")
+    f_add.add_argument("--evidence", default="", help="Comma-separated evidence IDs, for example EV-000001,EV-000002.")
+
+    finding_sub.add_parser("list", help="List findings.")
+
+    f_review = finding_sub.add_parser("review", help="Mark a finding as accepted by the user, or undo that.")
+    f_review.add_argument("--id", required=True, type=_finding_number, help="Finding ID, for example FND-000001.")
+    f_review.add_argument("--undo", action="store_true")
+
+    f_report = finding_sub.add_parser("report", help="Write a Markdown report of findings by dimension.")
+    f_report.add_argument("--out", required=True, type=Path)
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
-
+def _run_compare(args: argparse.Namespace) -> int:
     if args.end < args.start:
         print("error: --end must not be before --start", file=sys.stderr)
         return 2
@@ -97,6 +201,97 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Report written to {args.out}")
     print(f"Data quality: {errors} error(s), {warnings} warning(s)")
     return 0 if result.ok else 1
+
+
+def _run_evidence(args: argparse.Namespace, store: EvidenceStore) -> int:
+    if args.action == "add":
+        item = store.add_evidence(
+            kind=EvidenceKind(args.kind),
+            subject=args.subject,
+            site=args.site,
+            captured_at=args.captured_at,
+            capture_method=CaptureMethod(args.capture_method),
+            rights_status=RightsStatus(args.rights_status),
+            dimensions=_dimensions(args.dimensions),
+            confidence=Confidence(args.confidence),
+            source_file=args.file,
+            text=args.text,
+            url=args.url,
+            pii_flag=args.pii,
+            notes=args.notes,
+        )
+        print(f"Stored {item.id} at {store.home / item.artifact_path} (sha256 {item.content_sha256[:12]})")
+        return 0
+
+    if args.action == "list":
+        items = store.list_evidence()
+        if not items:
+            print("No evidence recorded.")
+        for item in items:
+            print(
+                f"{item.id}  {item.kind}  {item.subject}  {item.site}  "
+                f"{item.captured_at.isoformat()}  {item.confidence}  {','.join(item.dimensions)}"
+            )
+        return 0
+
+    issues = store.validate_evidence()
+    if not issues:
+        print("All evidence artifacts are present, unchanged, and read-only.")
+        return 0
+    for issue in issues:
+        print(f"[{issue.severity}] {issue.code}: {issue.message}")
+    return 1 if any(issue.severity == "error" for issue in issues) else 0
+
+
+def _run_finding(args: argparse.Namespace, store: EvidenceStore) -> int:
+    if args.action == "add":
+        item = store.add_finding(
+            dimension=args.dimension.strip().upper(),
+            type=FindingType(args.type),
+            statement=args.statement,
+            evidence_numbers=_evidence_numbers(args.evidence),
+        )
+        cited = ", ".join(f"EV-{n:06d}" for n in item.evidence_numbers) or "none (question)"
+        print(f"Stored {item.id} in {item.dimension} with confidence {item.confidence}; evidence: {cited}")
+        return 0
+
+    if args.action == "list":
+        findings = store.list_findings()
+        if not findings:
+            print("No findings recorded.")
+        for item in findings:
+            review = "reviewed" if item.reviewed_by_user else "not reviewed"
+            print(f"{item.id}  {item.dimension}  {item.type}  {item.confidence}  {review}  {item.statement}")
+        return 0
+
+    if args.action == "review":
+        item = store.set_reviewed(args.id, reviewed=not args.undo)
+        state = "reviewed" if item.reviewed_by_user else "not reviewed"
+        print(f"{item.id} is now {state}")
+        return 0
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(render_findings(store), encoding="utf-8")
+    print(f"Findings report written to {args.out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "compare":
+        return _run_compare(args)
+
+    home = args.home if args.home is not None else default_home()
+    try:
+        with EvidenceStore(home) as store:
+            if args.command == "evidence":
+                return _run_evidence(args, store)
+            return _run_finding(args, store)
+    except (EvidenceError, FileNotFoundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":  # pragma: no cover

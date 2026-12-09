@@ -246,7 +246,8 @@ Completed:
 
 Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are marked.
 
-- **M4: Evidence foundation.** Evidence store, `observed` label, `kyr evidence` and `kyr finding` commands,
+- **M4 (done, not committed): Evidence foundation.** Implemented: `observed` label (P-004), SQLite evidence store with read-only content-addressed artifacts outside the repository, findings with evidence rules and weakest-label derivation, `kyr evidence add | list | validate`, `kyr finding add | list | review | report`, and the findings report by dimension. 99 tests in total. Pending: maintainer confirmation of P-004.
+  Original scope: Evidence store, `observed` label, `kyr evidence` and `kyr finding` commands,
   evidence and finding rules, report sections per dimension, user-evidence intake format (screenshots, pasted text, review exports).
   *Exit:* tests for hashes, read-only artifacts, and finding rules; sample report with dimension sections; no new external sources.
 

@@ -9,8 +9,9 @@ store's back office and does not collect or send data anywhere.
 
 ## Status
 
-**Milestones 1 to 3 are implemented and tested on synthetic data:** the data model, import adapters,
-metrics, comparison rules, a Markdown report, the `kyr compare` command, and a Claude skill.
+**Milestones 1 to 4 are implemented and tested on synthetic data:** the data model, import adapters,
+metrics, comparison rules, a Markdown report, the `kyr compare` command, a Claude skill, and an evidence
+store with findings that must cite evidence (`kyr evidence`, `kyr finding`).
 Header names for the Amazon report are unverified.
 See [docs/DESIGN.md](docs/DESIGN.md) for the design map, scope, and open questions.
 

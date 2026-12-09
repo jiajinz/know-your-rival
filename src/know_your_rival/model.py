@@ -23,6 +23,7 @@ class SchemaError(ValueError):
 
 class Confidence(StrEnum):
     ACTUAL = "actual"
+    OBSERVED = "observed"  # captured as-is from a public page or product, with a timestamp
     ESTIMATED = "estimated"
     INFERRED = "inferred"
 
