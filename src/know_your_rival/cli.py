@@ -29,6 +29,8 @@ from know_your_rival.evidence import (
 from know_your_rival.evidence_report import render_findings
 from know_your_rival.model import Confidence, SchemaError
 from know_your_rival.pipeline import ComparisonConfig, run_comparison
+from know_your_rival.rights_commands import add_parser as add_rights_parser
+from know_your_rival.rights_commands import run_rights
 
 
 def _iso_date(text: str) -> date:
@@ -121,6 +123,7 @@ def build_parser() -> argparse.ArgumentParser:
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
 
     add_collect_parser(sub)
+    add_rights_parser(sub)
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
     evidence_sub = evidence.add_subparsers(dest="action", required=True)
 
@@ -332,6 +335,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "compare":
         return _run_compare(args)
+    if args.command == "rights":
+        return run_rights(args, args.home if args.home is not None else default_home())
     if args.command == "collect":
         return run_collect(args, args.home if args.home is not None else default_home())
 

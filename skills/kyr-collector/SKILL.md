@@ -37,15 +37,21 @@ min_interval_seconds = 5             # the floor is 5; a larger value is allowed
 max_pages_per_run = 10               # the ceiling is 20
 ```
 
-- Read `robots.txt` and the site's terms before the first page. Set `rights_check = "checked_ok"` only if
-  collection is allowed. If the result is unclear, use `unknown`, and do not capture.
+- Automated rights review, before the first page: fetch the domain's `robots.txt` and its terms page with your
+  tools (one request each, read only), save the text to files, then run
+  `kyr rights review --domain <domain> --robots robots.txt --terms terms.txt --product-prefix /products/`.
+  The command reads the text and writes a record. It never sets permission. A result of `restricted` or
+  `unreadable` stops capture on that domain, and so does a `robots.txt` Disallow that covers a path you want.
+  A result of `no_restriction_found` is still not permission: a person must review the terms (O-004).
+  If the terms page or robots.txt returns an access block, do not retry around it. Record it and stop.
+- Set `rights_check = "checked_ok"` in the config only after that human review.
 - Rights checks expire after 7 days. Check again when the core refuses for that reason.
 
 ## Each run
 
 1. `kyr collect start-run --run-id <id>`
 2. For each page you want:
-   a. `kyr collect check --config <config> --run-id <id> --url <url>`.
+   a. `kyr collect check --config <config> --run-id <id> --url <url>` (the gate also reads the rights record and robots rules).
       Exit code 0 means allowed. Exit code 1 means refused: read the reason, and do not fetch.
    b. If allowed, fetch the page with the browser tool at the rate in the config. Read it only.
    c. Check the page for personal data (names, contact details, account pages). If it has any, do not store

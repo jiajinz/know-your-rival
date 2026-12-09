@@ -160,26 +160,38 @@ class Ledger:
         )
 
 
-def check_url(config: CollectionConfig, ledger: Ledger, *, run_id: str, url: str, now: datetime) -> Decision:
+def check_url(
+    config: CollectionConfig,
+    ledger: Ledger,
+    *,
+    run_id: str,
+    url: str,
+    now: datetime,
+    rights_overall: str | None = None,
+    robots_disallow: tuple[str, ...] = (),
+) -> Decision:
     """Decide whether one page may be fetched now. Refusals are not recorded here; `record_refusal` does that."""
     if run_id not in ledger.runs():
         return Decision(False, f"run {run_id!r} was not started")
     parts = urlsplit(url)
     domain = (parts.hostname or "").lower()
-    if parts.scheme != "https":
-        return Decision(False, "only https URLs are allowed")
+    is_local = domain == "localhost" or domain.endswith(".localhost")
+    if parts.scheme != "https" and not (is_local and parts.scheme == "http"):
+        return Decision(False, "only https URLs are allowed (http is allowed for localhost test hosts only)")
     rule = config.domains.get(domain)
     if rule is None:
         return Decision(False, f"{domain or 'this URL'} is not on the allowlist")
     if not rule.enabled:
         return Decision(False, f"{domain} is listed but not enabled")
-    if rule.owner != OWN:
+    if rule.owner != OWN and not is_local:
         if not config.p003_approved:
             return Decision(False, "non-own domains need p003_approved = true (decision P-003, gate B)")
         if not rule.legal_review_ref:
             return Decision(False, f"{domain} needs a legal_review_ref (open item O-004, gate B)")
     if not rule.approval_ref:
         return Decision(False, f"{domain} needs an approval_ref")
+    if rights_overall is not None and rights_overall != "no_restriction_found":
+        return Decision(False, f"{domain}: rights review result is {rights_overall}; capture refused")
     if rule.rights_check != "checked_ok":
         return Decision(False, f"{domain}: rights_check must be checked_ok (robots and terms reviewed)")
     if rule.rights_checked_at is None:
@@ -187,6 +199,10 @@ def check_url(config: CollectionConfig, ledger: Ledger, *, run_id: str, url: str
     if now - rule.rights_checked_at > timedelta(days=MAX_RIGHTS_AGE_DAYS):
         return Decision(False, f"{domain}: rights check is older than {MAX_RIGHTS_AGE_DAYS} days; check again")
     path = parts.path or "/"
+    for pattern in robots_disallow:
+        core = pattern.replace("*", "").rstrip("$")
+        if core and path.startswith(core):
+            return Decision(False, f"robots.txt disallows {pattern} for {domain}")
     if not any(path.startswith(prefix) for prefix in rule.allowed_paths):
         return Decision(False, f"{path} is outside the allowed paths for {domain}")
     if domain in ledger.blocked_domains():

@@ -212,6 +212,14 @@ def test_blocked_domain_stays_refused_until_cleared(tmp_path):
 # ----- CLI ----------------------------------------------------------------
 
 
+def write_rights(home, domain="own-test.example", overall="no_restriction_found"):
+    import json as _json
+
+    folder = home / "rights"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{domain}.json").write_text(_json.dumps({"domain": domain, "overall": overall}), encoding="utf-8")
+
+
 def write_config(tmp_path, **kwargs):
     path = tmp_path / "collection.toml"
     path.write_text(config_text(**kwargs), encoding="utf-8")
@@ -220,6 +228,7 @@ def write_config(tmp_path, **kwargs):
 
 def test_cli_check_record_status_flow(tmp_path, capsys):
     home = tmp_path / "home"
+    write_rights(home)
     config = write_config(tmp_path)
     assert main(["--home", str(home), "collect", "start-run", "--run-id", "R1"]) == 0
     assert main(["--home", str(home), "collect", "check", "--config", config, "--run-id", "R1", "--url", OWN_URL]) == 0
@@ -294,6 +303,7 @@ def test_cli_record_needs_a_recent_allowed_check(tmp_path, capsys):
 
 def test_cli_blocked_page_stops_the_domain_until_cleared(tmp_path, capsys):
     home = tmp_path / "home"
+    write_rights(home)
     config = write_config(tmp_path)
     main(["--home", str(home), "collect", "start-run", "--run-id", "R1"])
     main(["--home", str(home), "collect", "check", "--config", config, "--run-id", "R1", "--url", OWN_URL])
@@ -343,6 +353,7 @@ def test_cli_blocked_page_stops_the_domain_until_cleared(tmp_path, capsys):
 
 def test_cli_captured_page_needs_existing_evidence(tmp_path, capsys):
     home = tmp_path / "home"
+    write_rights(home)
     config = write_config(tmp_path)
     main(["--home", str(home), "collect", "start-run", "--run-id", "R1"])
     main(["--home", str(home), "collect", "check", "--config", config, "--run-id", "R1", "--url", OWN_URL])
@@ -373,3 +384,93 @@ def test_cli_bad_config_is_a_usage_error(tmp_path, capsys):
     main(["--home", str(home), "collect", "start-run", "--run-id", "R1"])
     code = main(["--home", str(home), "collect", "check", "--config", str(bad), "--run-id", "R1", "--url", OWN_URL])
     assert code == 2
+
+
+# ----- local test hosts ---------------------------------------------------
+
+
+def local_config(tmp_path, owner="peer-a"):
+    cfg = tmp_path / "collection.toml"
+    checked = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+    cfg.write_text(
+        "p003_approved = false\n\n[[domains]]\n"
+        'domain = "rival-b.localhost"\n'
+        f'owner = "{owner}"\n'
+        "enabled = true\n"
+        'allowed_paths = ["/products/"]\n'
+        'rights_check = "checked_ok"\n'
+        f'rights_checked_at = "{checked}"\n'
+        'approval_ref = "local mock for pipeline tests"\n',
+        encoding="utf-8",
+    )
+    return load_config(cfg)
+
+
+def test_localhost_test_host_skips_gate_b_but_keeps_other_gates(tmp_path):
+    config = local_config(tmp_path)
+    ledger = Ledger(tmp_path / "ledger.jsonl")
+    start(ledger)
+    url = "http://rival-b.localhost:8102/products/stainless-bottle.html"
+    decision = check_url(config, ledger, run_id="R1", url=url, now=NOW)
+    assert decision.allowed is True, decision.reason
+
+
+def test_http_is_refused_for_real_domains(tmp_path):
+    config = local_config(tmp_path)
+    ledger = Ledger(tmp_path / "ledger.jsonl")
+    start(ledger)
+    decision = check_url(config, ledger, run_id="R1", url="http://rival-b.example/products/x", now=NOW)
+    assert decision.allowed is False and "https" in decision.reason
+
+
+def test_cli_refuses_capture_when_rights_review_is_restricted(tmp_path, capsys):
+    home = tmp_path / "home"
+    config = write_config(tmp_path)
+    write_rights(home, overall="restricted")
+    main(["--home", str(home), "collect", "start-run", "--run-id", "R1"])
+    code = main(["--home", str(home), "collect", "check", "--config", config, "--run-id", "R1", "--url", OWN_URL])
+    assert code == 1
+    assert "rights review result is restricted" in capsys.readouterr().out
+
+
+def test_cli_refuses_capture_without_any_rights_review(tmp_path, capsys):
+    home = tmp_path / "home"
+    config = write_config(tmp_path)
+    main(["--home", str(home), "collect", "start-run", "--run-id", "R1"])
+    code = main(["--home", str(home), "collect", "check", "--config", config, "--run-id", "R1", "--url", OWN_URL])
+    assert code == 1
+    assert "no rights review on record" in capsys.readouterr().out
+
+
+# ----- rights results and robots rules enforced at the gate -----------------
+
+
+def test_restricted_rights_review_refuses_even_local_test_hosts(tmp_path):
+    config = local_config(tmp_path)
+    ledger = Ledger(tmp_path / "ledger.jsonl")
+    start(ledger)
+    url = "http://rival-b.localhost:8102/products/stainless-bottle.html"
+    decision = check_url(config, ledger, run_id="R1", url=url, now=NOW, rights_overall="restricted")
+    assert decision.allowed is False and "rights review result is restricted" in decision.reason
+
+
+def test_robots_disallow_is_enforced(tmp_path):
+    config, ledger = make(tmp_path)
+    start(ledger)
+    decision = check_url(
+        config,
+        ledger,
+        run_id="R1",
+        url="https://own-test.example/products/x",
+        now=NOW,
+        robots_disallow=("/products/x",),
+    )
+    assert decision.allowed is False and "robots.txt disallows" in decision.reason
+
+
+def test_robots_disallow_with_wildcards_and_root(tmp_path):
+    config, ledger = make(tmp_path)
+    start(ledger)
+    url = "https://own-test.example/products/blue"
+    assert check_url(config, ledger, run_id="R1", url=url, now=NOW, robots_disallow=("/",)).allowed is False
+    assert check_url(config, ledger, run_id="R1", url=url, now=NOW, robots_disallow=("/*?session=",)).allowed is True

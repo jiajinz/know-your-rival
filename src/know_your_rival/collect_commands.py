@@ -6,6 +6,7 @@ Exit codes for check: 0 allowed, 1 refused (the refusal is logged), 2 usage or c
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -13,6 +14,7 @@ from urllib.parse import urlsplit
 
 from know_your_rival.collection import (
     CollectionError,
+    Decision,
     Ledger,
     check_url,
     load_config,
@@ -84,7 +86,26 @@ def run_collect(args: argparse.Namespace, home: Path) -> int:
             print(f"error: {exc}", file=sys.stderr)
             return 2
         now = args.now or utc_now()
-        decision = check_url(config, ledger, run_id=args.run_id, url=args.url, now=now)
+        domain_now = _domain(args.url)
+        is_local = domain_now == "localhost" or domain_now.endswith(".localhost")
+        record_path = home / "rights" / f"{domain_now}.json"
+        overall: str | None = None
+        disallow: tuple[str, ...] = ()
+        if record_path.exists():
+            stored = json.loads(record_path.read_text(encoding="utf-8"))
+            overall = stored["overall"]
+            disallow = tuple(stored.get("robots_disallow", []))
+        decision = check_url(
+            config,
+            ledger,
+            run_id=args.run_id,
+            url=args.url,
+            now=now,
+            rights_overall=overall,
+            robots_disallow=disallow,
+        )
+        if decision.allowed and not is_local and overall is None:
+            decision = Decision(False, f"{domain_now}: no rights review on record; run kyr rights review first")
         event_kind = "check_allowed" if decision.allowed else "refused"
         ledger.append(
             {
