@@ -106,6 +106,9 @@ def build_parser() -> argparse.ArgumentParser:
     compare_cmd.add_argument("--catalog", type=Path, help="Product attributes CSV (long format), for specifications.")
     compare_cmd.add_argument("--prices", type=Path, help="Price snapshots CSV, for pricing and position.")
     compare_cmd.add_argument("--promos", type=Path, help="Promotions CSV; requires --prices.")
+    compare_cmd.add_argument("--reviews", type=Path, help="Reviews CSV (own and peers); reviewer names are not read.")
+    compare_cmd.add_argument("--codebook", type=Path, help="Versioned theme codebook CSV; requires --reviews.")
+    compare_cmd.add_argument("--codings", type=Path, help="Theme codings CSV; requires --reviews and --codebook.")
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
 
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
@@ -168,10 +171,18 @@ def _run_compare(args: argparse.Namespace) -> int:
     if args.end < args.start:
         print("error: --end must not be before --start", file=sys.stderr)
         return 2
+    if args.codebook is not None and args.reviews is None:
+        print("error: --codebook requires --reviews", file=sys.stderr)
+        return 2
+    if args.codings is not None and (args.reviews is None or args.codebook is None):
+        print("error: --codings requires --reviews and --codebook", file=sys.stderr)
+        return 2
     if args.promos is not None and args.prices is None:
         print("error: --promos requires --prices", file=sys.stderr)
         return 2
-    if not any((args.shopify_orders, args.amazon_child_items, args.peer_observations, args.catalog, args.prices)):
+    if not any(
+        (args.shopify_orders, args.amazon_child_items, args.peer_observations, args.catalog, args.prices, args.reviews)
+    ):
         print(
             "error: give at least one input file "
             "(--shopify-orders, --amazon-child-items, --peer-observations, or --catalog)",
@@ -193,6 +204,9 @@ def _run_compare(args: argparse.Namespace) -> int:
         catalog=args.catalog,
         prices=args.prices,
         promos=args.promos,
+        reviews=args.reviews,
+        codebook=args.codebook,
+        codings=args.codings,
     )
     try:
         result = run_comparison(config)

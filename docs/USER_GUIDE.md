@@ -108,3 +108,19 @@ Check the sample size before drawing conclusions.
 | `mixed_currency` | The orders in the period use more than one currency. Money metrics are withheld. |
 | `non_contiguous_order` | An order number appears in two places in the Shopify file. Export the period again. |
 | `multiple_peer_stores` | Your peer file describes more than one competitor. Split it into one file per competitor. |
+
+## 6. Customer reviews (optional)
+
+Export reviews for your store and for each competitor into one CSV with the columns
+`owner,review_id,product_id,rating,review_date,title,body,site,confidence,source_name`.
+Use `owner` = `own` for your store and the competitor's name for each competitor. Reviewer names are not read,
+and email addresses and phone numbers in review text are removed.
+
+To code themes, write a codebook CSV (`codebook_version,theme_code,theme_name,polarity,definition`), then code
+the reviews, for example with the `kyr-voc` skill, into a codings CSV. Then run:
+
+```bash
+kyr compare ... --reviews reviews.csv --codebook codebook.csv --codings codings.csv --out report.md
+```
+
+Themes and rating patterns are shown only when a side has at least 30 reviews. Fewer are labelled anecdotal.

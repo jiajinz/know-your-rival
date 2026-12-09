@@ -1,0 +1,64 @@
+owner,review_id,product_id,rating,review_date,title,body,site,confidence,source_name,reviewer
+own,ROWN001,B0DEMO0001,2,2026-03-01,Review 1,The order arrived three weeks after the promised date. The bottle came with a dented box and no protection. Contact me at jane.doe@example.com or +1 555 123 4567 for details.,example-reviews.com,actual,own_review_export_synthetic,Person 1
+own,ROWN002,B0DEMO0002,4,2026-03-02,Review 2,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 2
+own,ROWN003,B0DEMO0001,5,2026-03-03,Review 3,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 3
+own,ROWN004,B0DEMO0002,4,2026-03-04,Review 4,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 4
+own,ROWN005,B0DEMO0001,5,2026-03-05,Review 5,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 5
+own,ROWN006,B0DEMO0002,2,2026-03-06,Review 6,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 6
+own,ROWN007,B0DEMO0001,5,2026-03-07,Review 7,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 7
+own,ROWN008,B0DEMO0002,4,2026-03-08,Review 8,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 8
+own,ROWN009,B0DEMO0001,5,2026-03-09,Review 9,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 9
+own,ROWN010,B0DEMO0002,4,2026-03-10,Review 10,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 10
+own,ROWN011,B0DEMO0001,2,2026-03-11,Review 11,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 11
+own,ROWN012,B0DEMO0002,4,2026-03-12,Review 12,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 12
+own,ROWN013,B0DEMO0001,5,2026-03-13,Review 13,The order arrived three weeks after the promised date. The bottle came with a dented box and no protection.,example-reviews.com,actual,own_review_export_synthetic,Person 13
+own,ROWN014,B0DEMO0002,4,2026-03-14,Review 14,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 14
+own,ROWN015,B0DEMO0001,5,2026-03-15,Review 15,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 15
+own,ROWN016,B0DEMO0002,2,2026-03-16,Review 16,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 16
+own,ROWN017,B0DEMO0001,5,2026-03-17,Review 17,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 17
+own,ROWN018,B0DEMO0002,4,2026-03-18,Review 18,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 18
+own,ROWN019,B0DEMO0001,5,2026-03-19,Review 19,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 19
+own,ROWN020,B0DEMO0002,4,2026-03-20,Review 20,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 20
+own,ROWN021,B0DEMO0001,2,2026-03-21,Review 21,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 21
+own,ROWN022,B0DEMO0002,4,2026-03-22,Review 22,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 22
+own,ROWN023,B0DEMO0001,5,2026-03-23,Review 23,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 23
+own,ROWN024,B0DEMO0002,4,2026-03-24,Review 24,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 24
+own,ROWN025,B0DEMO0001,5,2026-03-25,Review 25,The order arrived three weeks after the promised date. The bottle came with a dented box and no protection.,example-reviews.com,actual,own_review_export_synthetic,Person 25
+own,ROWN026,B0DEMO0002,2,2026-03-26,Review 26,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 26
+own,ROWN027,B0DEMO0001,5,2026-03-27,Review 27,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 27
+own,ROWN028,B0DEMO0002,4,2026-03-28,Review 28,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 28
+own,ROWN029,B0DEMO0001,5,2026-03-01,Review 29,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 29
+own,ROWN030,B0DEMO0002,4,2026-03-02,Review 30,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 30
+own,ROWN031,B0DEMO0001,2,2026-03-03,Review 31,Fits my cup holder and the capacity is what I expected.,example-reviews.com,actual,own_review_export_synthetic,Person 31
+own,ROWN032,B0DEMO0002,4,2026-03-04,Review 32,"The lid does not leak in my bag, tested it twice.",example-reviews.com,actual,own_review_export_synthetic,Person 32
+peer-a,RPEER001,B0PEER0001,4,2026-03-01,Review 1,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected. Contact me at jane.doe@example.com or +1 555 123 4567 for details.",example-reviews.com,observed,peer_review_capture_synthetic,Person 1
+peer-a,RPEER002,B0PEER0002,5,2026-03-02,Review 2,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 2
+peer-a,RPEER003,B0PEER0001,5,2026-03-03,Review 3,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 3
+peer-a,RPEER004,B0PEER0002,4,2026-03-04,Review 4,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 4
+peer-a,RPEER005,B0PEER0001,5,2026-03-05,Review 5,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 5
+peer-a,RPEER006,B0PEER0002,5,2026-03-06,Review 6,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 6
+peer-a,RPEER007,B0PEER0001,4,2026-03-07,Review 7,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 7
+peer-a,RPEER008,B0PEER0002,5,2026-03-08,Review 8,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 8
+peer-a,RPEER009,B0PEER0001,5,2026-03-09,Review 9,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 9
+peer-a,RPEER010,B0PEER0002,4,2026-03-10,Review 10,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 10
+peer-a,RPEER011,B0PEER0001,5,2026-03-11,Review 11,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 11
+peer-a,RPEER012,B0PEER0002,5,2026-03-12,Review 12,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 12
+peer-a,RPEER013,B0PEER0001,4,2026-03-13,Review 13,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 13
+peer-a,RPEER014,B0PEER0002,5,2026-03-14,Review 14,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 14
+peer-a,RPEER015,B0PEER0001,5,2026-03-15,Review 15,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 15
+peer-a,RPEER016,B0PEER0002,4,2026-03-16,Review 16,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 16
+peer-a,RPEER017,B0PEER0001,5,2026-03-17,Review 17,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 17
+peer-a,RPEER018,B0PEER0002,5,2026-03-18,Review 18,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 18
+peer-a,RPEER019,B0PEER0001,4,2026-03-19,Review 19,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 19
+peer-a,RPEER020,B0PEER0002,5,2026-03-20,Review 20,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 20
+peer-a,RPEER021,B0PEER0001,5,2026-03-21,Review 21,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 21
+peer-a,RPEER022,B0PEER0002,4,2026-03-22,Review 22,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 22
+peer-a,RPEER023,B0PEER0001,5,2026-03-23,Review 23,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 23
+peer-a,RPEER024,B0PEER0002,5,2026-03-24,Review 24,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 24
+peer-a,RPEER025,B0PEER0001,4,2026-03-25,Review 25,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 25
+peer-a,RPEER026,B0PEER0002,5,2026-03-26,Review 26,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 26
+peer-a,RPEER027,B0PEER0001,5,2026-03-27,Review 27,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 27
+peer-a,RPEER028,B0PEER0002,4,2026-03-28,Review 28,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 28
+peer-a,RPEER029,B0PEER0001,5,2026-03-01,Review 29,"The lid does not leak in my bag, tested it twice. Fits my cup holder and the capacity is what I expected.",example-reviews.com,observed,peer_review_capture_synthetic,Person 29
+peer-a,RPEER030,B0PEER0002,5,2026-03-02,Review 30,The lifetime warranty gave me confidence to buy it.,example-reviews.com,observed,peer_review_capture_synthetic,Person 30
+peer-a,RPEER031,B0PEER0001,4,2026-03-03,Review 31,"The lifetime warranty gave me confidence to buy it. The lid does not leak in my bag, tested it twice.",example-reviews.com,observed,peer_review_capture_synthetic,Person 31

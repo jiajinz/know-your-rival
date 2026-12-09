@@ -25,6 +25,18 @@ from know_your_rival.products import OWN, Product, read_catalog, suggest_matches
 from know_your_rival.products_report import render_specs
 from know_your_rival.report import render_report
 from know_your_rival.validation import validate
+from know_your_rival.voc import (
+    OWN as VOC_OWN,
+)
+from know_your_rival.voc import (
+    Coding,
+    owner_voice,
+    rating_summary,
+    read_codebook,
+    read_codings,
+    read_reviews,
+)
+from know_your_rival.voc_report import render_voc
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +54,9 @@ class ComparisonConfig:
     catalog: Path | None = None
     prices: Path | None = None
     promos: Path | None = None
+    reviews: Path | None = None
+    codebook: Path | None = None
+    codings: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -183,6 +198,35 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         )
         sources.append(f"Price snapshots: {config.prices.name}")
 
+    voc_section = ""
+    if config.reviews is not None:
+        review_rows, review_issues = read_reviews(config.reviews)
+        issues += list(review_issues)
+        sources.append(f"Reviews: {config.reviews.name} (reviewer identities not read)")
+        codebook_obj = None
+        codings: list[Coding] = []
+        if config.codebook is not None:
+            codebook_obj, codebook_issues = read_codebook(config.codebook)
+            issues += list(codebook_issues)
+            sources.append(f"Codebook: {config.codebook.name} (version {codebook_obj.version})")
+        if config.codings is not None and codebook_obj is not None:
+            coding_rows, coding_issues = read_codings(config.codings, review_rows, codebook_obj)
+            issues += list(coding_issues)
+            codings = list(coding_rows)
+            sources.append(f"Theme codings: {config.codings.name}")
+        owners = sorted({r.owner for r in review_rows}, key=lambda o: (o != VOC_OWN, o))
+        voc_ratings = [rating_summary(review_rows, owner) for owner in owners]
+        voc_voices = (
+            [owner_voice(review_rows, codings, codebook_obj, owner) for owner in owners] if codebook_obj else []
+        )
+        voc_section = render_voc(
+            own_label=config.store_id,
+            reviews=review_rows,
+            ratings=voc_ratings,
+            voices=voc_voices,
+            codebook=codebook_obj,
+        )
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -210,6 +254,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         report = report + "\n" + spec_section
     if pricing_section:
         report = report + "\n" + pricing_section
+    if voc_section:
+        report = report + "\n" + voc_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,

@@ -261,7 +261,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   price-position rules (premium, parity, value, price-war signal), with the sample rule in section 6.4.
   *Exit:* tests for position rules and insufficient-sample cases; report section.
 
-- **M7: Customer voice (D4).** Review adapters for own and peer exports, `kyr-voc` skill with a codebook and
+- **M7 (done, not committed): Customer voice (D4).** Implemented: review reader that never reads reviewer identities and redacts emails and phone numbers; versioned codebook (one version per file); coding reader that refuses unknown reviews, unknown themes, and version mismatches; ratings distribution and theme prevalence with coverage and the 30-review pattern rule; own-versus-peer theme comparison only when both sides qualify; D4 report section with traceable review IDs and short excerpts; `kyr-voc` skill. 162 tests in total.
+  Original scope: Review adapters for own and peer exports, `kyr-voc` skill with a codebook and
   evidence links, rating distribution comparison, theme prevalence with sample-size labels.
   *Exit:* codebook versioned; theme outputs trace to review IDs; pseudonymization tests.
 

@@ -1,0 +1,6 @@
+codebook_version,theme_code,theme_name,polarity,definition
+v1,leakproof,Leakproof,praise,Customer says the product does not leak.
+v1,slow_delivery,Slow delivery,complaint,Customer says delivery took longer than promised.
+v1,lifetime_warranty,Lifetime warranty,praise,Customer mentions a lifetime or long warranty as a reason to buy.
+v1,poor_packaging,Poor packaging,complaint,Customer says the item arrived damaged or poorly packed.
+v1,size_fits,Size and fit,praise,"Customer says the size, capacity, or fit matches expectations."
