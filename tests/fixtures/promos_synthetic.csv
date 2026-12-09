@@ -1,0 +1,3 @@
+owner,product_id,promo_type,start_date,end_date,detail,confidence,source_name
+own,B0DEMO0001,percent_off,2026-03-20,2026-03-24,20 percent off (synthetic),actual,own_promo_log_synthetic
+peer-a,B0PEER0001,bundle,2026-03-10,2026-03-12,two for the price of one (synthetic),observed,peer_page_capture_synthetic

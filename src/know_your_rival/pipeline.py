@@ -19,6 +19,8 @@ from know_your_rival.comparison import ComparisonRow, compare
 from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings, confirmed
 from know_your_rival.metrics import derive_store_metrics
 from know_your_rival.model import EntityType, Issue, Observation
+from know_your_rival.pricing import Promo, build_series, pair_pricing, read_price_snapshots, read_promos
+from know_your_rival.pricing_report import render_pricing
 from know_your_rival.products import OWN, Product, read_catalog, suggest_matches
 from know_your_rival.products_report import render_specs
 from know_your_rival.report import render_report
@@ -38,6 +40,8 @@ class ComparisonConfig:
     peer_observations: Path | None = None
     matches: Path | None = None
     catalog: Path | None = None
+    prices: Path | None = None
+    promos: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,6 +165,24 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
             peer_products=peer_products,
         )
 
+    pricing_section = ""
+    if config.prices is not None:
+        price_read = read_price_snapshots(config.prices)
+        issues += list(price_read.issues)
+        promo_list: tuple[Promo, ...] = ()
+        if config.promos is not None:
+            promo_read = read_promos(config.promos)
+            issues += list(promo_read.issues)
+            promo_list = promo_read.promos
+            sources.append(f"Promotions: {config.promos.name}")
+        price_series = build_series(price_read.snapshots, promo_list, issues)
+        pricing_section = render_pricing(
+            series=price_series,
+            pairs=pair_pricing(price_series, matches),
+            promo_count=len(promo_list),
+        )
+        sources.append(f"Price snapshots: {config.prices.name}")
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -186,6 +208,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
     )
     if spec_section:
         report = report + "\n" + spec_section
+    if pricing_section:
+        report = report + "\n" + pricing_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,

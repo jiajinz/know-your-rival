@@ -104,6 +104,8 @@ def build_parser() -> argparse.ArgumentParser:
     compare_cmd.add_argument("--peer-observations", type=Path, help="Canonical peer observations CSV.")
     compare_cmd.add_argument("--matches", type=Path, help="Product match CSV (candidate or confirmed).")
     compare_cmd.add_argument("--catalog", type=Path, help="Product attributes CSV (long format), for specifications.")
+    compare_cmd.add_argument("--prices", type=Path, help="Price snapshots CSV, for pricing and position.")
+    compare_cmd.add_argument("--promos", type=Path, help="Promotions CSV; requires --prices.")
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
 
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
@@ -166,7 +168,10 @@ def _run_compare(args: argparse.Namespace) -> int:
     if args.end < args.start:
         print("error: --end must not be before --start", file=sys.stderr)
         return 2
-    if not any((args.shopify_orders, args.amazon_child_items, args.peer_observations, args.catalog)):
+    if args.promos is not None and args.prices is None:
+        print("error: --promos requires --prices", file=sys.stderr)
+        return 2
+    if not any((args.shopify_orders, args.amazon_child_items, args.peer_observations, args.catalog, args.prices)):
         print(
             "error: give at least one input file "
             "(--shopify-orders, --amazon-child-items, --peer-observations, or --catalog)",
@@ -186,6 +191,8 @@ def _run_compare(args: argparse.Namespace) -> int:
         peer_observations=args.peer_observations,
         matches=args.matches,
         catalog=args.catalog,
+        prices=args.prices,
+        promos=args.promos,
     )
     try:
         result = run_comparison(config)

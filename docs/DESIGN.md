@@ -256,7 +256,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   attribute-based candidate matching (never auto-confirmed), spec comparison table.
   *Exit:* synthetic catalog fixtures; matching tests; spec table in the report.
 
-- **M6: Pricing and promotions (D3).** Price snapshot time series, promo log input, discount frequency,
+- **M6 (done, not committed): Pricing and promotions (D3).** Implemented: price snapshot and promo CSV readers with strict validation; series statistics (median, range, discount shown, promo coverage, cuts and rises); position against confirmed pairs with named thresholds (1.10 premium, 0.90 value); price-war signal only when the sample rule is met on both sides; D3 report section wired into `kyr compare --prices [--promos]`. 139 tests in total.
+  Original scope: Price snapshot time series, promo log input, discount frequency,
   price-position rules (premium, parity, value, price-war signal), with the sample rule in section 6.4.
   *Exit:* tests for position rules and insufficient-sample cases; report section.
 
