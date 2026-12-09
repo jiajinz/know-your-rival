@@ -161,7 +161,7 @@ Technology (proposed):
 
 - M0 (done): design and repository skeleton.
 - M1 (done, not committed): canonical model, strict parsing, validation, one Shopify adapter, one Amazon adapter (header mapping, unverified defaults), synthetic fixtures, 43 tests.
-- M2: metrics catalog, comparison engine, Markdown report.
+- M2 (done, not committed): metrics catalog with direction, derived average order value and refund rate, comparison engine with blocking rules, confirmed-only listing matches, Markdown report. 57 tests in total.
 - M3: Claude skill packaging, CLI polish, documentation for non-developers.
 - M4: optional dashboard, optional API adapters.
 

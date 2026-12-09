@@ -48,8 +48,7 @@ def validate(
                 Issue(
                     "error",
                     "duplicate_observation",
-                    f"{obs.entity_id} / {obs.metric} for {obs.period_start} to {obs.period_end} "
-                    "appears more than once",
+                    f"{obs.entity_id} / {obs.metric} for {obs.period_start} to {obs.period_end} appears more than once",
                     obs.source.source_file,
                     obs.source.source_rows[0],
                 )
@@ -90,8 +89,7 @@ def validate(
                 Issue(
                     "error",
                     "mixed_currency",
-                    f"{group_key[1]} has money values in {sorted(c or '?' for c in currencies)} "
-                    f"for the same period",
+                    f"{group_key[1]} has money values in {sorted(c or '?' for c in currencies)} for the same period",
                     "",
                 )
             )

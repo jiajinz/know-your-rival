@@ -118,9 +118,7 @@ def read_child_items(
                         value = parse_decimal(raw, symbols=CURRENCY_SYMBOLS)
                 except ParseError as exc:
                     reason = f"unreadable value {raw!r}"
-                    issues.append(
-                        Issue("warning", "unreadable_value", f"{asin} / {metric}: {exc}", file_name, line)
-                    )
+                    issues.append(Issue("warning", "unreadable_value", f"{asin} / {metric}: {exc}", file_name, line))
                 if value is None and reason is None:
                     reason = "blank in source file"
 

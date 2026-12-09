@@ -105,9 +105,7 @@ def _read_cell(
     """Read one numeric cell. Blank or unreadable cells become None and are reported."""
     raw = row.get(column)
     if _text(raw) == "":
-        issues.append(
-            Issue("warning", "blank_value", f"order {order_name}: {column!r} is blank", file_name, line)
-        )
+        issues.append(Issue("warning", "blank_value", f"order {order_name}: {column!r} is blank", file_name, line))
         return None
     try:
         return parser(raw)
@@ -145,8 +143,7 @@ def _build_order(
                     Issue(
                         "warning",
                         "conflicting_order_field",
-                        f"order {name}: {column!r} differs on a continuation row; "
-                        "the first-row value is used",
+                        f"order {name}: {column!r} differs on a continuation row; the first-row value is used",
                         file_name,
                         line,
                     )
@@ -160,8 +157,7 @@ def _build_order(
             Issue(
                 "error",
                 "unparseable_created_at",
-                f"order {name}: 'Created at' is missing or not in the expected format; "
-                "the order is excluded",
+                f"order {name}: 'Created at' is missing or not in the expected format; the order is excluded",
                 file_name,
                 head_line,
             )
@@ -209,9 +205,7 @@ def _build_order(
             continue
         sku = _text(row.get("Lineitem SKU")) or None
         if sku is None:
-            issues.append(
-                Issue("warning", "missing_sku", f"order {name}: a line item has no SKU", file_name, line)
-            )
+            issues.append(Issue("warning", "missing_sku", f"order {name}: a line item has no SKU", file_name, line))
         quantity = _read_cell(
             row, "Lineitem quantity", parse_count, order_name=name, file_name=file_name, line=line, issues=issues
         )
@@ -358,9 +352,7 @@ def summarize_orders(
             null_reason=reason,
         )
 
-    observations: list[Observation] = [
-        observation("orders_count", Unit.COUNT, Decimal(len(in_scope)), None, None)
-    ]
+    observations: list[Observation] = [observation("orders_count", Unit.COUNT, Decimal(len(in_scope)), None, None)]
 
     if any(line.quantity is None for order in in_scope for line in order.lines):
         observations.append(

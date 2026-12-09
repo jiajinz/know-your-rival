@@ -9,8 +9,9 @@ store's back office and does not collect or send data anywhere.
 
 ## Status
 
-**Milestone 1 (data model and two import adapters) is implemented and tested on synthetic data.**
-No CLI, comparison engine, or report yet. Header names for the Amazon report are unverified.
+**Milestones 1 and 2 are implemented and tested on synthetic data:** the data model, two import
+adapters, metrics, comparison rules, and a Markdown report. There is no CLI yet (planned for M3).
+Header names for the Amazon report are unverified.
 See [docs/DESIGN.md](docs/DESIGN.md) for the design map, scope, and open questions.
 
 ## Development
