@@ -1,0 +1,44 @@
+owner,ad_id,platform,first_seen,last_seen,format,creative_text,source_name
+own,OWN-AD001,meta-ads-library,2026-12-01,2026-12-07,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD002,meta-ads-library,2026-12-02,2026-12-08,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD003,meta-ads-library,2026-12-03,2026-12-09,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD004,meta-ads-library,2026-12-04,2026-12-10,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD005,meta-ads-library,2026-12-05,2026-12-11,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD006,meta-ads-library,2026-12-06,2026-12-12,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD007,meta-ads-library,2026-12-07,2026-12-13,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD008,meta-ads-library,2026-12-08,2026-12-14,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD009,meta-ads-library,2026-12-09,2026-12-15,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD010,meta-ads-library,2026-12-10,2026-12-16,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD011,meta-ads-library,2026-12-11,2026-12-17,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD012,meta-ads-library,2026-12-12,2026-12-18,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD013,meta-ads-library,2026-12-13,2026-12-19,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD014,meta-ads-library,2026-12-14,2026-12-20,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD015,meta-ads-library,2026-12-15,2026-12-21,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD016,meta-ads-library,2026-12-16,2026-12-22,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD017,meta-ads-library,2026-12-17,2026-12-23,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD018,meta-ads-library,2026-12-18,2026-12-24,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD019,meta-ads-library,2026-12-19,2026-12-25,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD020,meta-ads-library,2026-12-20,2026-12-26,image,"Tiny sips, big adventures!",own_ads_manual_import_synthetic
+own,OWN-AD021,meta-ads-library,2026-12-21,2026-12-27,image,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+own,OWN-AD022,meta-ads-library,2026-12-22,2026-12-28,video,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",own_ads_manual_import_synthetic
+peer-a,PEER-AD001,meta-ads-library,2026-12-01,2026-12-07,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD002,meta-ads-library,2026-12-02,2026-12-08,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD003,meta-ads-library,2026-12-03,2026-12-09,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD004,meta-ads-library,2026-12-04,2026-12-10,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD005,meta-ads-library,2026-12-05,2026-12-11,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD006,meta-ads-library,2026-12-06,2026-12-12,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD007,meta-ads-library,2026-12-07,2026-12-13,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD008,meta-ads-library,2026-12-08,2026-12-14,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD009,meta-ads-library,2026-12-09,2026-12-15,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD010,meta-ads-library,2026-12-10,2026-12-16,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD011,meta-ads-library,2026-12-11,2026-12-17,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD012,meta-ads-library,2026-12-12,2026-12-18,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD013,meta-ads-library,2026-12-13,2026-12-19,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD014,meta-ads-library,2026-12-14,2026-12-20,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD015,meta-ads-library,2026-12-15,2026-12-21,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD016,meta-ads-library,2026-12-16,2026-12-22,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD017,meta-ads-library,2026-12-17,2026-12-23,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD018,meta-ads-library,2026-12-18,2026-12-24,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD019,meta-ads-library,2026-12-19,2026-12-25,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",peer_ads_manual_import_synthetic
+peer-a,PEER-AD020,meta-ads-library,2026-12-20,2026-12-26,image,Backed by a lifetime warranty. Easy-clean lids for busy family mornings.,peer_ads_manual_import_synthetic
+peer-a,PEER-AD021,meta-ads-library,2026-12-21,2026-12-27,image,Reusable bottle made from recycled materials.,peer_ads_manual_import_synthetic

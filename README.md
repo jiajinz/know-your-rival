@@ -9,7 +9,7 @@ store's back office and does not collect or send data anywhere.
 
 ## Status
 
-**Milestones 1 to 10 are implemented and tested on synthetic data (M9 gate for third parties still closed):** the data model, import adapters,
+**Milestones 1 to 11 are implemented and tested on synthetic data (M9 gate for third parties still closed):** the data model, import adapters,
 metrics, comparison rules, a Markdown report, the `kyr compare` command, a Claude skill, and an evidence
 store with findings that must cite evidence (`kyr evidence`, `kyr finding`), and product
 specification comparison (`kyr compare --catalog`), pricing and promotion analysis (`kyr compare --prices --promos`), and customer-review themes with a

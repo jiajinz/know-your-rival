@@ -1,0 +1,12 @@
+owner,product_id,observed_at,in_stock,evidence_id,source_name
+own,B0DEMO0001,2026-12-01T09:00:00+00:00,yes,EV-000300,own_stock_check_synthetic
+own,B0DEMO0001,2026-12-05T09:00:00+00:00,yes,EV-000301,own_stock_check_synthetic
+own,B0DEMO0001,2026-12-09T09:00:00+00:00,no,EV-000302,own_stock_check_synthetic
+own,B0DEMO0001,2026-12-13T09:00:00+00:00,no,EV-000303,own_stock_check_synthetic
+own,B0DEMO0001,2026-12-17T09:00:00+00:00,yes,EV-000304,own_stock_check_synthetic
+own,B0DEMO0001,2026-12-21T09:00:00+00:00,no,EV-000305,own_stock_check_synthetic
+peer-a,B0PEER0001,2026-12-01T09:00:00+00:00,yes,EV-000400,peer_stock_check_synthetic
+peer-a,B0PEER0001,2026-12-06T09:00:00+00:00,yes,EV-000401,peer_stock_check_synthetic
+peer-a,B0PEER0001,2026-12-11T09:00:00+00:00,yes,EV-000402,peer_stock_check_synthetic
+peer-a,B0PEER0001,2026-12-16T09:00:00+00:00,no,EV-000403,peer_stock_check_synthetic
+peer-a,B0PEER0001,2026-12-21T09:00:00+00:00,yes,EV-000404,peer_stock_check_synthetic

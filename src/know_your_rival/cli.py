@@ -127,6 +127,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--content-codings", type=Path, help="Content codings CSV; requires --content and --content-codebook."
     )
     compare_cmd.add_argument(
+        "--ads", type=Path, help="Ads imported by hand (see the ad import format in the user guide)."
+    )
+    compare_cmd.add_argument("--ads-codebook", type=Path, help="Codebook for ad claims; requires --ads.")
+    compare_cmd.add_argument("--ads-codings", type=Path, help="Ad codings CSV; requires --ads and --ads-codebook.")
+    compare_cmd.add_argument(
+        "--policies", type=Path, help="Shipping and returns policy values CSV, each with evidence."
+    )
+    compare_cmd.add_argument("--stock", type=Path, help="Stock snapshots CSV (yes or no per product and time).")
+    compare_cmd.add_argument(
         "--workflow-steps", type=Path, help="Workflow step trace CSV; needs --run-log and --workflow-tasks."
     )
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
@@ -201,6 +210,12 @@ def _run_compare(args: argparse.Namespace) -> int:
     if args.content_codebook is not None and args.content is None:
         print("error: --content-codebook requires --content", file=sys.stderr)
         return 2
+    if args.ads_codebook is not None and args.ads is None:
+        print("error: --ads-codebook requires --ads", file=sys.stderr)
+        return 2
+    if args.ads_codings is not None and (args.ads is None or args.ads_codebook is None):
+        print("error: --ads-codings requires --ads and --ads-codebook", file=sys.stderr)
+        return 2
     if args.content_codings is not None and (args.content is None or args.content_codebook is None):
         print("error: --content-codings requires --content and --content-codebook", file=sys.stderr)
         return 2
@@ -223,6 +238,9 @@ def _run_compare(args: argparse.Namespace) -> int:
             args.reviews,
             args.run_log,
             args.content,
+            args.ads,
+            args.policies,
+            args.stock,
         )
     ):
         print(
@@ -255,6 +273,11 @@ def _run_compare(args: argparse.Namespace) -> int:
         content=args.content,
         content_codebook=args.content_codebook,
         content_codings=args.content_codings,
+        ads=args.ads,
+        ads_codebook=args.ads_codebook,
+        ads_codings=args.ads_codings,
+        policies=args.policies,
+        stock=args.stock,
     )
     try:
         result = run_comparison(config)

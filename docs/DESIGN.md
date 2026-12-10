@@ -282,7 +282,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   audience personas drafted from evidence and always labelled `inferred`. *Gate:* same as M9 for any peer content.
   *Exit:* persona outputs show their evidence and sample sizes.
 
-- **M11: Advertising and operations signals (D9, D10).** Ad library manual imports (where terms allow), creative theme coding,
+- **M11 (done, not committed): Advertising and operations signals (D9, D10).** Implemented: manual ad import (no pulls from ad libraries) mapped to content items so the D6–D8 codebook and coding rules apply; D9 section with ad counts by platform and format, claim shares with ad IDs, and a note that counts are not spend or reach; policy values for shipping and returns, each with an evidence ID, and a side-by-side table with differences; stock snapshots (yes or no only, unknown rows left out) with out-of-stock share, transitions, and the sample rule; questions for threshold and window differences; `kyr-ops` skill. 248 tests in total.
+  Original scope: Ad library manual imports (where terms allow), creative theme coding,
   shipping and returns policy captures, stock-status signals.
   *Exit:* tests for imports; policy captures carry `rights_status`.
 

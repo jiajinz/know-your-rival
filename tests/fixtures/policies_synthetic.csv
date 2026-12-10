@@ -1,0 +1,10 @@
+owner,policy_type,field,value,currency,evidence_id,captured_at,source_name
+own,shipping,standard_shipping_fee,6.00,USD,EV-000101,2026-12-01,own_policy_capture_synthetic
+own,shipping,free_shipping_threshold,50.00,USD,EV-000101,2026-12-01,own_policy_capture_synthetic
+own,shipping,delivery_days_max,5,,EV-000101,2026-12-01,own_policy_capture_synthetic
+own,returns,returns_window_days,30,,EV-000102,2026-12-01,own_policy_capture_synthetic
+own,returns,returns_fee,0.00,USD,EV-000102,2026-12-01,own_policy_capture_synthetic
+peer-a,shipping,standard_shipping_fee,4.00,USD,EV-000201,2026-12-02,peer_policy_capture_synthetic
+peer-a,shipping,free_shipping_threshold,35.00,USD,EV-000201,2026-12-02,peer_policy_capture_synthetic
+peer-a,shipping,delivery_days_max,7,,EV-000201,2026-12-02,peer_policy_capture_synthetic
+peer-a,returns,returns_window_days,14,,EV-000202,2026-12-02,peer_policy_capture_synthetic

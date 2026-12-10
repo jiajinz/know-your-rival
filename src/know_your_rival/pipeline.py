@@ -8,7 +8,7 @@ and the result is marked not ok when any error was found.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from know_your_rival.adapters.amazon_child_items import read_child_items
@@ -29,6 +29,8 @@ from know_your_rival.content_report import render_content
 from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings, confirmed
 from know_your_rival.metrics import derive_store_metrics
 from know_your_rival.model import EntityType, Issue, Observation
+from know_your_rival.ops import PolicyValue, read_ads, read_policies, read_stock, stock_series
+from know_your_rival.ops_report import render_ads, render_ops
 from know_your_rival.pricing import Promo, build_series, pair_pricing, read_price_snapshots, read_promos
 from know_your_rival.pricing_report import render_pricing
 from know_your_rival.products import OWN, Product, read_catalog, suggest_matches
@@ -75,6 +77,11 @@ class ComparisonConfig:
     content: Path | None = None
     content_codebook: Path | None = None
     content_codings: Path | None = None
+    ads: Path | None = None
+    ads_codebook: Path | None = None
+    ads_codings: Path | None = None
+    policies: Path | None = None
+    stock: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -294,6 +301,60 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
             codebook=content_codebook,
         )
 
+    ops_sections: list[str] = []
+    if config.ads is not None:
+        ad_items, ad_issues = read_ads(config.ads)
+        issues += list(ad_issues)
+        sources.append(f"Ads (manual import): {config.ads.name}")
+        ads_codebook = None
+        ads_codings_list: list[ContentCoding] = []
+        if config.ads_codebook is not None:
+            ads_codebook, ad_cb_issues = read_content_codebook(config.ads_codebook)
+            issues += list(ad_cb_issues)
+            sources.append(f"Ad codebook: {config.ads_codebook.name} (version {ads_codebook.version})")
+        if config.ads_codings is not None and ads_codebook is not None:
+            ad_coding_rows, ad_coding_issues = read_content_codings(config.ads_codings, ad_items, ads_codebook)
+            issues += list(ad_coding_issues)
+            ads_codings_list = list(ad_coding_rows)
+            sources.append(f"Ad codings: {config.ads_codings.name}")
+        ad_owners = owners_in(ad_items)
+        ops_sections.append(
+            render_ads(
+                own_label=config.store_id,
+                ads=ad_items,
+                cadences=[cadence(ad_items, o) for o in ad_owners],
+                codings=(
+                    [owner_coding(ad_items, ads_codings_list, ads_codebook, o) for o in ad_owners]
+                    if ads_codebook is not None
+                    else []
+                ),
+                ads_present=bool(ad_items),
+            )
+        )
+    if config.policies is not None or config.stock is not None:
+        policy_values: tuple[PolicyValue, ...] = ()
+        if config.policies is not None:
+            policy_read, policy_issues = read_policies(config.policies)
+            policy_values = policy_read
+            issues += list(policy_issues)
+            sources.append(f"Policies: {config.policies.name}")
+        stock_rows: tuple[tuple[str, str, datetime, bool, str], ...] = ()
+        if config.stock is not None:
+            stock_read, stock_issues = read_stock(config.stock)
+            stock_rows = stock_read
+            issues += list(stock_issues)
+            sources.append(f"Stock snapshots: {config.stock.name}")
+        policy_owners = sorted({p.owner for p in policy_values}, key=lambda o: (o != OWN, o))
+        ops_sections.append(
+            render_ops(
+                own_label=config.store_id,
+                policies=policy_values,
+                stock=stock_series(stock_rows),
+                owners=policy_owners,
+            )
+        )
+    ops_section = "\n".join(ops_sections)
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -327,6 +388,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         report = report + "\n" + workflow_section
     if content_section:
         report = report + "\n" + content_section
+    if ops_section:
+        report = report + "\n" + ops_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,
