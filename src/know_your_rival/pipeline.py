@@ -16,6 +16,16 @@ from know_your_rival.adapters.matches_csv import read_matches
 from know_your_rival.adapters.observations_csv import read_observations
 from know_your_rival.adapters.shopify_orders import read_orders, summarize_orders
 from know_your_rival.comparison import ComparisonRow, compare
+from know_your_rival.content import (
+    ContentCoding,
+    cadence,
+    owner_coding,
+    owners_in,
+    read_content,
+    read_content_codebook,
+    read_content_codings,
+)
+from know_your_rival.content_report import render_content
 from know_your_rival.matching import MatchStatus, ProductMatch, compare_confirmed_listings, confirmed
 from know_your_rival.metrics import derive_store_metrics
 from know_your_rival.model import EntityType, Issue, Observation
@@ -62,6 +72,9 @@ class ComparisonConfig:
     workflow_tasks: Path | None = None
     run_log: Path | None = None
     workflow_steps: Path | None = None
+    content: Path | None = None
+    content_codebook: Path | None = None
+    content_codings: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -250,6 +263,37 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         )
         sources.append(f"Workflow runs: {config.run_log.name}; steps: {config.workflow_steps.name}")
 
+    content_section = ""
+    if config.content is not None:
+        content_items, content_issues = read_content(config.content)
+        issues += list(content_issues)
+        sources.append(f"Content items: {config.content.name} (no author fields read)")
+        content_codebook = None
+        content_codings_list: list[ContentCoding] = []
+        if config.content_codebook is not None:
+            content_codebook, cb_issues = read_content_codebook(config.content_codebook)
+            issues += list(cb_issues)
+            sources.append(f"Content codebook: {config.content_codebook.name} (version {content_codebook.version})")
+        if config.content_codings is not None and content_codebook is not None:
+            content_coding_rows, content_coding_issues = read_content_codings(
+                config.content_codings, content_items, content_codebook
+            )
+            issues += list(content_coding_issues)
+            content_codings_list = list(content_coding_rows)
+            sources.append(f"Content codings: {config.content_codings.name}")
+        owners_c = owners_in(content_items)
+        content_section = render_content(
+            own_label=config.store_id,
+            items=content_items,
+            cadences=[cadence(content_items, o) for o in owners_c],
+            codings=(
+                [owner_coding(content_items, content_codings_list, content_codebook, o) for o in owners_c]
+                if content_codebook is not None
+                else []
+            ),
+            codebook=content_codebook,
+        )
+
     all_observations = own_store + own_listings + peer_store + peer_listings
     store_rows = compare(own_store, peer_store)
     listing_results = compare_confirmed_listings(own_listings, peer_listings, matches)
@@ -281,6 +325,8 @@ def run_comparison(config: ComparisonConfig) -> ComparisonResult:
         report = report + "\n" + voc_section
     if workflow_section:
         report = report + "\n" + workflow_section
+    if content_section:
+        report = report + "\n" + content_section
     return ComparisonResult(
         report=report,
         issues=report_check.issues,

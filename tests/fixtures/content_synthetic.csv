@@ -1,0 +1,47 @@
+owner,item_id,channel,posted_at,content_type,text,engagement,confidence,source_name
+own,OWN-001,social-a,2026-12-01T09:00:00+00:00,video,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",10,actual,own_content_export_synthetic
+own,OWN-002,social-a,2026-12-02T10:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours.,17,actual,own_content_export_synthetic
+own,OWN-003,social-a,2026-12-03T11:00:00+00:00,post,"Built to last, and our support team is here if you need help.",24,actual,own_content_export_synthetic
+own,OWN-004,social-a,2026-12-04T12:00:00+00:00,post,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",31,actual,own_content_export_synthetic
+own,OWN-005,social-a,2026-12-05T13:00:00+00:00,video,"Tiny sips, big adventures!",38,actual,own_content_export_synthetic
+own,OWN-006,social-a,2026-12-06T09:00:00+00:00,post,"Double-wall vacuum insulation keeps drinks cold for 24 hours. Ready for trails, camps, and weekend hikes.",45,actual,own_content_export_synthetic
+own,OWN-007,social-a,2026-12-07T10:00:00+00:00,post,Fits your bag for the morning commute.,12,actual,own_content_export_synthetic
+own,OWN-008,social-a,2026-12-08T11:00:00+00:00,post,"Built to last, and our support team is here if you need help.",19,actual,own_content_export_synthetic
+own,OWN-009,social-a,2026-12-09T12:00:00+00:00,video,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",26,actual,own_content_export_synthetic
+own,OWN-010,social-a,2026-12-10T13:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours.,33,actual,own_content_export_synthetic
+own,OWN-011,social-a,2026-12-11T09:00:00+00:00,post,"Built to last, and our support team is here if you need help.",40,actual,own_content_export_synthetic
+own,OWN-012,social-a,2026-12-12T10:00:00+00:00,post,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",47,actual,own_content_export_synthetic
+own,OWN-013,social-a,2026-12-13T11:00:00+00:00,video,"Tiny sips, big adventures!",14,actual,own_content_export_synthetic
+own,OWN-014,social-a,2026-12-14T12:00:00+00:00,post,"Double-wall vacuum insulation keeps drinks cold for 24 hours. Ready for trails, camps, and weekend hikes.",21,actual,own_content_export_synthetic
+own,OWN-015,social-a,2026-12-15T13:00:00+00:00,post,Fits your bag for the morning commute.,28,actual,own_content_export_synthetic
+own,OWN-016,social-a,2026-12-16T09:00:00+00:00,post,"Built to last, and our support team is here if you need help.",35,actual,own_content_export_synthetic
+own,OWN-017,social-a,2026-12-17T10:00:00+00:00,video,"Tiny sips, big adventures! Ready for trails, camps, and weekend hikes.",42,actual,own_content_export_synthetic
+own,OWN-018,social-a,2026-12-18T11:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours.,49,actual,own_content_export_synthetic
+own,OWN-019,social-a,2026-12-19T12:00:00+00:00,post,"Built to last, and our support team is here if you need help.",16,actual,own_content_export_synthetic
+own,OWN-020,social-a,2026-12-20T13:00:00+00:00,post,"Reusable bottle made from recycled materials. Ready for trails, camps, and weekend hikes.",23,actual,own_content_export_synthetic
+own,OWN-021,social-a,2026-12-21T09:00:00+00:00,video,"Tiny sips, big adventures!",30,actual,own_content_export_synthetic
+own,OWN-022,social-a,2026-12-22T10:00:00+00:00,post,"Double-wall vacuum insulation keeps drinks cold for 24 hours. Ready for trails, camps, and weekend hikes.",37,actual,own_content_export_synthetic
+own,OWN-023,social-a,2026-12-23T11:00:00+00:00,post,Fits your bag for the morning commute.,44,actual,own_content_export_synthetic
+own,OWN-024,social-a,2026-12-24T12:00:00+00:00,post,"Built to last, and our support team is here if you need help.",11,actual,own_content_export_synthetic
+peer-a,PEER-001,social-peer,2026-12-01T09:00:00+00:00,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",10,observed,peer_content_capture_synthetic
+peer-a,PEER-002,social-peer,2026-12-02T10:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours. Reusable bottle made from recycled materials.,17,observed,peer_content_capture_synthetic
+peer-a,PEER-003,social-peer,2026-12-03T11:00:00+00:00,post,Backed by a lifetime warranty.,24,observed,peer_content_capture_synthetic
+peer-a,PEER-004,social-peer,2026-12-04T12:00:00+00:00,post,Reusable bottle made from recycled materials. Easy-clean lids for busy family mornings.,31,observed,peer_content_capture_synthetic
+peer-a,PEER-005,social-peer,2026-12-05T13:00:00+00:00,video,Double-wall vacuum insulation keeps drinks cold for 24 hours.,38,observed,peer_content_capture_synthetic
+peer-a,PEER-006,social-peer,2026-12-06T09:00:00+00:00,post,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",45,observed,peer_content_capture_synthetic
+peer-a,PEER-007,social-peer,2026-12-07T10:00:00+00:00,post,Fits your bag for the morning commute.,12,observed,peer_content_capture_synthetic
+peer-a,PEER-008,social-peer,2026-12-08T11:00:00+00:00,post,Reusable bottle made from recycled materials.,19,observed,peer_content_capture_synthetic
+peer-a,PEER-009,social-peer,2026-12-09T12:00:00+00:00,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",26,observed,peer_content_capture_synthetic
+peer-a,PEER-010,social-peer,2026-12-10T13:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours. Reusable bottle made from recycled materials.,33,observed,peer_content_capture_synthetic
+peer-a,PEER-011,social-peer,2026-12-11T09:00:00+00:00,post,Backed by a lifetime warranty.,40,observed,peer_content_capture_synthetic
+peer-a,PEER-012,social-peer,2026-12-12T10:00:00+00:00,post,Reusable bottle made from recycled materials. Easy-clean lids for busy family mornings.,47,observed,peer_content_capture_synthetic
+peer-a,PEER-013,social-peer,2026-12-13T11:00:00+00:00,video,Double-wall vacuum insulation keeps drinks cold for 24 hours.,14,observed,peer_content_capture_synthetic
+peer-a,PEER-014,social-peer,2026-12-14T12:00:00+00:00,post,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",21,observed,peer_content_capture_synthetic
+peer-a,PEER-015,social-peer,2026-12-15T13:00:00+00:00,post,Fits your bag for the morning commute.,28,observed,peer_content_capture_synthetic
+peer-a,PEER-016,social-peer,2026-12-16T09:00:00+00:00,post,Reusable bottle made from recycled materials.,35,observed,peer_content_capture_synthetic
+peer-a,PEER-017,social-peer,2026-12-17T10:00:00+00:00,video,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",42,observed,peer_content_capture_synthetic
+peer-a,PEER-018,social-peer,2026-12-18T11:00:00+00:00,post,Double-wall vacuum insulation keeps drinks cold for 24 hours. Reusable bottle made from recycled materials.,49,observed,peer_content_capture_synthetic
+peer-a,PEER-019,social-peer,2026-12-19T12:00:00+00:00,post,Backed by a lifetime warranty.,16,observed,peer_content_capture_synthetic
+peer-a,PEER-020,social-peer,2026-12-20T13:00:00+00:00,post,Reusable bottle made from recycled materials. Easy-clean lids for busy family mornings.,23,observed,peer_content_capture_synthetic
+peer-a,PEER-021,social-peer,2026-12-21T09:00:00+00:00,video,Double-wall vacuum insulation keeps drinks cold for 24 hours.,30,observed,peer_content_capture_synthetic
+peer-a,PEER-022,social-peer,2026-12-22T10:00:00+00:00,post,"Backed by a lifetime warranty. Ready for trails, camps, and weekend hikes.",37,observed,peer_content_capture_synthetic

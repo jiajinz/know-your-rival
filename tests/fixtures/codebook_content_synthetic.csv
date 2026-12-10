@@ -1,0 +1,9 @@
+codebook_version,code_id,code_name,category,definition
+v1,playful,Playful tone,style,"Light, playful wording that invites a mood."
+v1,technical,Technical tone,style,Product facts and performance stated directly.
+v1,reassuring,Reassuring tone,style,"Support, care, and trust in the wording."
+v1,sustainability,Sustainability claim,claim,Claims about recycled or reusable materials.
+v1,lifetime_warranty,Lifetime warranty claim,claim,Claims about warranty length.
+v1,outdoor_adventurers,Outdoor adventurers,audience,Content addresses people who spend time outdoors.
+v1,commuters,Commuters,audience,Content addresses people with a daily commute.
+v1,parents,Parents of young children,audience,Content addresses parents or family routines.

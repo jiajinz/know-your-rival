@@ -118,6 +118,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--run-log", type=Path, help="Workflow run log CSV; needs --workflow-steps and --workflow-tasks."
     )
     compare_cmd.add_argument(
+        "--content", type=Path, help="Content items CSV (posts, videos, and so on); no author fields are read."
+    )
+    compare_cmd.add_argument(
+        "--content-codebook", type=Path, help="Style, claim, and audience codebook CSV; requires --content."
+    )
+    compare_cmd.add_argument(
+        "--content-codings", type=Path, help="Content codings CSV; requires --content and --content-codebook."
+    )
+    compare_cmd.add_argument(
         "--workflow-steps", type=Path, help="Workflow step trace CSV; needs --run-log and --workflow-tasks."
     )
     compare_cmd.add_argument("--out", required=True, type=Path, help="Path for the Markdown report.")
@@ -189,6 +198,12 @@ def _run_compare(args: argparse.Namespace) -> int:
     ):
         print("error: workflow audits need --run-log, --workflow-steps, and --workflow-tasks together", file=sys.stderr)
         return 2
+    if args.content_codebook is not None and args.content is None:
+        print("error: --content-codebook requires --content", file=sys.stderr)
+        return 2
+    if args.content_codings is not None and (args.content is None or args.content_codebook is None):
+        print("error: --content-codings requires --content and --content-codebook", file=sys.stderr)
+        return 2
     if args.codebook is not None and args.reviews is None:
         print("error: --codebook requires --reviews", file=sys.stderr)
         return 2
@@ -207,6 +222,7 @@ def _run_compare(args: argparse.Namespace) -> int:
             args.prices,
             args.reviews,
             args.run_log,
+            args.content,
         )
     ):
         print(
@@ -236,6 +252,9 @@ def _run_compare(args: argparse.Namespace) -> int:
         workflow_tasks=args.workflow_tasks,
         run_log=args.run_log,
         workflow_steps=args.workflow_steps,
+        content=args.content,
+        content_codebook=args.content_codebook,
+        content_codings=args.content_codings,
     )
     try:
         result = run_comparison(config)

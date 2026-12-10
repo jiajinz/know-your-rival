@@ -277,7 +277,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   evidence write-back. *Gate B:* P-003 approved and legal review (O-004) complete before the skill is enabled for any peer domain.
   *Exit:* dry run on the user's own site; refusal tests for disallowed domains and blocked pages.
 
-- **M10: Social, brand, and audience (D6, D7, D8).** Content captures and cadence metrics, copy and style coding,
+- **M10 (done, not committed): Social, brand, and audience (D6, D7, D8).** Implemented: content reader with no author fields, redaction, counts-only engagement, and strict validation; versioned style, claim, and audience codebook; codings that cite item IDs and refuse unknown items, codes, and versions; cadence, type mix, median engagement, and code shares; a 20-item pattern rule; own-versus-peer style and claim comparison only when both sides qualify; audience segments always labelled inferred and described at segment level; D6, D7, and D8 report sections; `kyr-brand` skill. Captures of competitor content still go through the gate. 234 tests in total.
+  Original scope: Content captures and cadence metrics, copy and style coding,
   audience personas drafted from evidence and always labelled `inferred`. *Gate:* same as M9 for any peer content.
   *Exit:* persona outputs show their evidence and sample sizes.
 
