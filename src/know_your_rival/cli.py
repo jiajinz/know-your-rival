@@ -142,6 +142,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_collect_parser(sub)
     add_rights_parser(sub)
+    dash = sub.add_parser("dashboard", help="Write a read-only HTML summary of the local store.")
+    dash.add_argument("--out", required=True, type=Path)
+    imp = sub.add_parser("import", help="Convert files saved by a connector into the import layouts.")
+    imp_actions = imp.add_subparsers(dest="action", required=True)
+    shopify_json = imp_actions.add_parser("shopify-json", help="Convert Shopify order JSON to the orders CSV layout.")
+    shopify_json.add_argument("--json", required=True, type=Path)
+    shopify_json.add_argument("--out", required=True, type=Path)
     evidence = sub.add_parser("evidence", help="Record and check captured evidence.")
     evidence_sub = evidence.add_subparsers(dest="action", required=True)
 
@@ -377,6 +384,25 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "compare":
         return _run_compare(args)
+    if args.command == "dashboard":
+        from know_your_rival.dashboard import render_dashboard
+
+        home_dir = args.home if args.home is not None else default_home()
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(render_dashboard(home_dir), encoding="utf-8")
+        print(f"Dashboard written to {args.out} (read-only view of {home_dir})")
+        return 0
+    if args.command == "import":
+        from know_your_rival.adapters.shopify_json import load_payload, write_orders_csv
+        from know_your_rival.model import SchemaError as _SchemaError
+
+        try:
+            count = write_orders_csv(load_payload(args.json), args.out)
+        except (_SchemaError, ValueError, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(f"Wrote {count} row(s) to {args.out}")
+        return 0
     if args.command == "rights":
         return run_rights(args, args.home if args.home is not None else default_home())
     if args.command == "collect":

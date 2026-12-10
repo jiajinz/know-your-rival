@@ -287,7 +287,8 @@ Proposed, in order. Milestones M5 to M7 can run in any order after M4. Gates are
   shipping and returns policy captures, stock-status signals.
   *Exit:* tests for imports; policy captures carry `rights_status`.
 
-- **M12: Connectors and dashboard (optional).** Official API connectors for users with access to their own stores,
+- **M12 (done, not committed; limits below): Connectors and dashboard (optional).** Implemented: an offline converter from Shopify Admin REST order JSON to the existing orders CSV layout (`kyr import shopify-json`), a connector for the user's own Shopify store outside the core (`connectors/shopify/fetch_orders.py`) that reads the token from the environment, follows Link-header pagination, stops at 401, 403, or 429 without retrying, and writes raw JSON outside the repository, and a read-only static dashboard (`kyr dashboard`) that opens the database in read-only mode and never creates files. 259 tests in total. Limits: the Shopify REST Admin API is documented as legacy and new public apps must use GraphQL; field names beyond the sample payload and refund semantics were not verified; the connector has only been tested against a local fake store, never a live store; no Amazon SP-API connector was built because its documentation could not be read here. Connector credentials stay with the user.
+  Original scope: Official API connectors for users with access to their own stores,
   and a read-only local dashboard.
   *Exit:* connector tests with recorded fixtures; dashboard reads only the local store.
 
